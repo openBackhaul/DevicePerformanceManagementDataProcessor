@@ -62,3 +62,21 @@ iterate-ai-pm-slices:
       description: >
         'transmissionModeList
         from {$input#/transmission-mode-list}'
+
+    capacityCalculationFunction:
+      type: string
+      description: >
+        'from [formatting-output-onf/parameters/parameter=*/purpose] == subfunction name AND
+        [formatting-output-onf/parameters/parameter=*/string-name] == capacityCalculationFunction'
+
+    removeOutOfRangeLevelsFunction:
+      type: string
+      description: >
+        'from [formatting-output-onf/parameters/parameter=*/purpose] == subfunction name AND
+        [formatting-output-onf/parameters/parameter=*/string-name] == removeOutOfRangeLevelsFunction'
+
+    removeDefaultValueFunction:
+      type: string
+      description: >
+        'from [formatting-output-onf/parameters/parameter=*/purpose] == subfunction name AND
+        [formatting-output-onf/parameters/parameter=*/string-name] == removeDefaultValueFunction'

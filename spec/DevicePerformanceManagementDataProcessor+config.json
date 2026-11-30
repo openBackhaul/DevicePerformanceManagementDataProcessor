@@ -969,7 +969,20 @@
             "function-profile-capability": {
               "function-name": "p2IterateAiPmSlices",
               "function-description": "Iterates through all AirInterface historical performance data slices and calls the processing Functions",
-              "parameter-list": [],
+              "parameter-list": [
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-351",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-352",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-353",
+                  "owner": "platform"
+                }
+              ],
               "sub-function-list": [
                 "dpmdp-1-2-0-function-p-360",
                 "dpmdp-1-2-0-function-p-380",
@@ -982,11 +995,50 @@
           }
         },
         {
+          "uuid": "dpmdp-1-2-0-string-p-553",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "capacityCalculationFunction",
+              "string-purpose": "subfunctionName"
+            },
+            "string-profile-configuration": {
+              "string-value": "p1CalculateIntervalCapacity"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-553",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "removeOutOfRangeLevelsFunction",
+              "string-purpose": "subfunctionName"
+            },
+            "string-profile-configuration": {
+              "string-value": "p1RemoveOutOfRangeLevelValues"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-553",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "removeDefaultValueFunction",
+              "string-purpose": "subfunctionName"
+            },
+            "string-profile-configuration": {
+              "string-value": "p1RemoveDefaultValues"
+            }
+          }
+        },
+        {
           "uuid": "dpmdp-1-2-0-function-p-360",
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1CalculateIntervalCapacity",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-351/stringValue}",
               "function-description": "Calculates the average capacity provided by an AirInterface within a given interval",
               "parameter-list": [],
               "sub-function-list": []
@@ -1001,7 +1053,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1RemoveOutOfRangeLevels",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-352/stringValue}",
               "function-description": "Removes out-of-range level attributes from a performance data slice",
               "parameter-list": [
                 {
@@ -1085,7 +1137,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1RemoveDefaultValues",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-353/stringValue}",
               "function-description": "Deletes attributes with default values from the transferred object",
               "parameter-list": [
                 {
@@ -2088,7 +2140,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1ExtractData",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-553/stringValue}",
               "function-description": "Filters a provided data structure according to a provided fields filter string and returns the filtered data structure",
               "parameter-list": [],
               "sub-function-list": []

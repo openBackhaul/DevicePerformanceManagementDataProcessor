@@ -24,6 +24,11 @@ Please find a detailed description of the [variables](./variables.yaml).
 
 Just passing through parameters to sub-functions.  
 
+| Parameter Name               | Description                                                                                                                                                                                                  |
+|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [subFunctionName]            | Special usage of the Parameters. For all Parameters with purpose==subfunctionName, attribute value contains the name of the subfunction to be called, multiple subfunctions are differentiated by stringName |
+
+
 ## NPM Module
 
 [mw-sdn-p2-iterate-ai-pm-slices](https://www.npmjs.com/package/mw-sdn-p2-iterate-ai-pm-slices)  

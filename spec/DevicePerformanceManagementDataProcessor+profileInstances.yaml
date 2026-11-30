@@ -581,6 +581,12 @@ profile-instances:
       function-name: 'p2IterateAiPmSlices'
       function-description: 'Iterates through all AirInterface historical performance data slices and calls the processing Functions'
       parameter-list:
+        - parameter: 'dpmdp-1-2-0-string-p-351'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-352'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-353'
+          owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-360'
         - 'dpmdp-1-2-0-function-p-380'
@@ -588,24 +594,46 @@ profile-instances:
     configuration:
       is-active: true
 
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-351'
+    capability:
+      string-name: 'capacityCalculationFunction'
+      purpose: 'Subfunction name'
+    configuration:
+      string-value: 'p1CalculateIntervalCapacity'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-351'
+    capability:
+      string-name: 'removeOutOfRangeLevelsFunction'
+      purpose: 'Subfunction name'
+    configuration:
+      string-value: 'p1RemoveOutOfRangeLevelValues'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-351'
+    capability:
+      string-name: 'removeDefaultValueFunction'
+      purpose: 'Subfunction name'
+    configuration:
+      string-value: 'p1RemoveDefaultValues'
 
   # p1CalculateIntervalCapacity
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-360'
     capability:
-      function-name: 'p1CalculateIntervalCapacity'
+      function-name: '{derived from dpmdp-1-2-0-string-p-351/stringValue}'
       function-description: 'Calculates the average capacity provided by an AirInterface within a given interval'
       parameter-list:
       sub-function-list:
     configuration:
       is-active: true
 
-
   # p1RemoveOutOfRangeLevels
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-380'
     capability:
-      function-name: 'p1RemoveOutOfRangeLevels'
+      function-name: '{derived from dpmdp-1-2-0-string-p-352/stringValue}'
       function-description: 'Removes out-of-range level attributes from a performance data slice'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-381'
@@ -657,7 +685,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-410'
     capability:
-      function-name: 'p1RemoveDefaultValues'
+      function-name: '{derived from dpmdp-1-2-0-string-p-353/stringValue}'
       function-description: 'Deletes attributes with default values from the transferred object'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-411'
@@ -1276,7 +1304,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-560'
     capability:
-      function-name: 'p1ExtractData'
+      function-name: '{derived from dpmdp-1-2-0-string-p-553/stringValue}'
       function-description: 'Filters a provided data structure according to a provided fields filter string and returns the filtered data structure'
       parameter-list:
       sub-function-list:
