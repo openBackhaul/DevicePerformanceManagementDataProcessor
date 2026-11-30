@@ -19,9 +19,10 @@ Please find a detailed description of the [variables](./variables.yaml).
 
 ## Parameters
 
-| Parameter Name               | Description                                                                                                                                                                                       |
-|------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [onfFormatName]              | Special usage of the parameters. parameter-name is not static. For all parameters with purpose=="fieldsFilter", parameter-name contains a onfFormatName and value contains the fieldsFilterString |
+| Parameter Name               | Description                                                                                                                                                                                                  |
+|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [onfFormatName]              | Special usage of the parameters. parameter-name is not static. For all parameters with purpose=="fieldsFilter", parameter-name contains a onfFormatName and value contains the fieldsFilterString            |
+| [subFunctionName]            | Special usage of the Parameters. For all Parameters with purpose==subfunctionName, attribute value contains the name of the subfunction to be called, multiple subfunctions are differentiated by stringName |
 
 ## NPM Module
 

@@ -2029,6 +2029,10 @@
                 {
                   "parameter": "dpmdp-1-2-0-string-p-552",
                   "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-553",
+                  "owner": "platform"
                 }
               ],
               "sub-function-list": [
@@ -2063,6 +2067,19 @@
             },
             "string-profile-configuration": {
               "string-value": "equipment-augment-1-0:control-construct-pac;equipment;logical-termination-point;batch-timestamp"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-553",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "extractionFunctionName",
+              "string-purpose": "subfunctionName"
+            },
+            "string-profile-configuration": {
+              "string-value": "p1ExtractData"
             }
           }
         },

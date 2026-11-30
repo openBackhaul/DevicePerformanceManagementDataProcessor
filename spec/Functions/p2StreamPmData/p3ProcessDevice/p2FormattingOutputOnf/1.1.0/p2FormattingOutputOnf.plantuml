@@ -7,13 +7,14 @@ end title
 
 participant "requestor\n(e.g. p2ProcessDevice)" as requestor
 participant "p2FormattingOutputOnf\n" as cur
-participant "p1ExtractData\n" as fieldsFilter
+participant "<i>extractionFunction</i>\n(e.g. p1ExtractData)" as fieldsFilter
 
 requestor -> cur: { {parameters},\n{resultCc} }
 activate cur
 
   note over cur
     Extracts from parameters:
+    - {extractionFunction name}
     - [ {formatName, fieldsFilterString} ]
   end note
 

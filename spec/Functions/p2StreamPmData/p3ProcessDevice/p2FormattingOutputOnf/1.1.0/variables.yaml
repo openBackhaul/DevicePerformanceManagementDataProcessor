@@ -15,6 +15,12 @@ formatting-output-onf:
         'ResultCc
         from {$input#/result-cc}'
 
+    extractionFunctionName:
+      type: string
+      description: >
+        'from [formatting-output-onf/parameters/parameter=*/purpose] == subfunction name AND
+        [formatting-output-onf/parameters/parameter=*/string-name] == extractionFunctionName'
+
     fields-filter:
       type: array
       items:

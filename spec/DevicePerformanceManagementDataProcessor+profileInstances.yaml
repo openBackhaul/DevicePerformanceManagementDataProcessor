@@ -1241,6 +1241,8 @@ profile-instances:
           owner: 'platform'
         - parameter: 'dpmdp-1-2-0-string-p-552'
           owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-553'
+          owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-560'
     configuration:
@@ -1262,6 +1264,13 @@ profile-instances:
     configuration:
       string-value: 'equipment-augment-1-0:control-construct-pac;equipment;logical-termination-point;batch-timestamp'
 
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-553'
+    capability:
+      string-name: 'extractionFunctionName'
+      purpose: 'subfunctionName'
+    configuration:
+      string-value: 'p1ExtractData'
 
   # p1ExtractData
   - profile-name: 'FunctionProfile'

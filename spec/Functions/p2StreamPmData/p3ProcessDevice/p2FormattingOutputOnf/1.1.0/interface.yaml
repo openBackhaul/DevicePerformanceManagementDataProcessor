@@ -51,7 +51,7 @@ x-javascript-interface:
                 - 'onfOutputFormats could not be provided'
                 - 'general processing error'
     processing:
-      p1ExtractData:
+      [/formatting-output-onf/extractionFunctionName]:
         input:
           required: true
           content:
