@@ -8,9 +8,9 @@ end title
 participant "p2CreateResultCc\n" as cur
 
 participant "p2IterateAi\nPmSlices" as iterateSlices
-participant "p1Calculate\nIntervalCapacity" as intCC
-participant "p1RemoveOutOf\nRangeLevels" as p1RORL
-participant "p1Remove\nDefaultValues" as p1RemDefault
+participant "<i>capacityCalculationFunction</i>\n(e.g. p1CalculateIntervalCapacity)" as intCC
+participant "<i>removeOutOfRangeLevelsFunction</i>\n(e.g. p1RemoveOutOfRangeLevels)" as p1RORL
+participant "<i>removeDefaultValueFunction</i>\n(e.g. p1RemoveDefaultValues)" as p1RemDefault
 
 
 cur -> iterateSlices : { parameters,\n[historicalPerformanceDataList],\n[transmissionModeList] }

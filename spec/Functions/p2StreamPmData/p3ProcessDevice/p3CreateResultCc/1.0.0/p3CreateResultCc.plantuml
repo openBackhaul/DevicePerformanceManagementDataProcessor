@@ -7,10 +7,10 @@ end title
 
 participant "p2ProcessDevice\n" as requestor
 participant "p3CreateResultCc\n" as cur
-participant "p1Prepare\nTxModes" as p1prepTxModes
-participant "p2IterateAi\nPmSlices" as p2IterateAi
-participant "p2IterateEc\nPmSlices" as p2IterateEc
-participant "p1RemoveOutOfRange\nTemperature" as p1RemoveTemp
+participant "<i>prepareTxModesFunction</i>\n(e.g. p1Prepare\nTxModes)" as p1prepTxModes
+participant "<i>iterateAiPmSlicesFunction</i>\n(e.g. p2IterateAi\nPmSlices)" as p2IterateAi
+participant "<i>iterateEcPmSlicesFunction</i>\n(e.g. p2IterateEc\nPmSlices)" as p2IterateEc
+participant "<i>removeOutOfRangeTempFunction</i>\n(e.g. p1RemoveOutOfRange\nTemperature)" as p1RemoveTemp
 
 requestor -> cur : { {parameters},\n{rawCc},\n[statusData] }
 activate cur
@@ -46,7 +46,7 @@ activate cur
     cur <-- p1prepTxModes : { [historicalPerformanceDataList],\n[transmissionModeList] }
     deactivate p1prepTxModes
 
-    cur -> p2IterateAi : { {/parameters/sub-function=p2IterateAiPmSlices},\n[historicalPerformanceDataList],\n[transmissionModeList] }
+    cur -> p2IterateAi : { {/parameters/sub-function=iterateAiPmSlicesFunction},\n[historicalPerformanceDataList],\n[transmissionModeList] }
     activate p2IterateAi
 
       note over p2IterateAi
@@ -81,7 +81,7 @@ activate cur
 
   loop FOR all EthernetContainers in resultCc
 
-    cur -> p2IterateEc : { {/parameters/sub-function=p2IterateEcPmSlices},\n[historicalPerformanceDataList],\n{aggregationGroup},\n{resultCc},\n{/status-data="p2IterateEcPmSlices"/status/interface-status=*},\nuuidOfEthernetContainer }
+    cur -> p2IterateEc : { {/parameters/sub-function=iterateEcPmSlicesFunction},\n[historicalPerformanceDataList],\n{aggregationGroup},\n{resultCc},\n{/status-data="p2IterateEcPmSlices"/status/interface-status=*},\nuuidOfEthernetContainer }
     activate p2IterateEc
 
       note over p2IterateEc
@@ -111,7 +111,7 @@ activate cur
 
   end loop
 
-  cur -> p1RemoveTemp : { {/parameters/sub-function=p1RemoveOutOfRangeTemperature},\n[equipment] }
+  cur -> p1RemoveTemp : { {/parameters/sub-function=removeOutOfRangeTempFunction},\n[equipment] }
   activate p1RemoveTemp
 
     note over p1RemoveTemp

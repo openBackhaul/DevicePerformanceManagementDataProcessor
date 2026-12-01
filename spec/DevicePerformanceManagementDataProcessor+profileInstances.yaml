@@ -450,6 +450,20 @@ profile-instances:
       function-name: 'p3ProcessDevice'
       function-description: 'Orchestrates the device-wise processing, formatting, sending and storing of PM data'
       parameter-list:
+        - parameter: 'dpmdp-1-2-0-string-p-151'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-152'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-153'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-154'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-155'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-156'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-157'
+          owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-160'
         - 'dpmdp-1-2-0-function-p-180'
@@ -461,12 +475,48 @@ profile-instances:
     configuration:
       is-active: true
 
+  # functionNames for p3ProcessDevice
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-151'
+    capability:
+      string-name: 'loadOffsetsAndStatusFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-152'
+    capability:
+      string-name: 'loadRawCcFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-153'
+    capability:
+      string-name: 'createResultCcFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-154'
+    capability:
+      string-name: 'formatOutputAptFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-155'
+    capability:
+      string-name: 'formatOutputOnfFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-156'
+    capability:
+      string-name: 'transmitKafkaFunction'
+      purpose: 'subfunction name'
 
   # p1LoadOffsetsAndStatusData
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-160'
     capability:
-      function-name: 'p1LoadOffsetsAndStatusData'
+      function-name: '{derived from dpmdp-1-2-0-string-p-151/stringValue}'
       function-description: 'Reads offset and status data from dataStore'
       parameter-list:
       sub-function-list:
@@ -478,9 +528,15 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-180'
     capability:
-      function-name: 'p3LoadRawCc'
+      function-name: '{derived from dpmdp-1-2-0-string-p-152/stringValue}'
       function-description: 'Reads ControlConstruct of a device from MWDI ES Replica and filters non-relevant or already processed data'
       parameter-list:
+      - parameter: 'dpmdp-1-2-0-string-p-181'
+        owner: 'platform'
+      - parameter: 'dpmdp-1-2-0-string-p-182'
+        owner: 'platform'
+      - parameter: 'dpmdp-1-2-0-string-p-183'
+        owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-210'
         - 'dpmdp-1-2-0-function-p-240'
@@ -488,11 +544,30 @@ profile-instances:
     configuration:
       is-active: true
 
+  # functionNames for p3LoadRawCc
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-181'
+    capability:
+      string-name: 'reduceDataFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-182'
+    capability:
+      string-name: 'discardIrrelevantPmRecordsFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-183'
+    capability:
+      string-name: 'calcInterfacePmDataQualityFunction'
+      purpose: 'subfunction name'
+
   # p1ReduceData
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-210'
     capability:
-      function-name: 'p1ReduceData'
+      function-name: '{derived from dpmdp-1-2-0-string-p-181/stringValue}'
       function-description: 'Filters a provided data structure according to a provided fields filter string and returns the filtered data structure'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-211'
@@ -513,7 +588,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-240'
     capability:
-      function-name: 'p2DiscardIrrelevantPmRecords'
+      function-name: '{derived from dpmdp-1-2-0-string-p-182/stringValue}'
       function-description: 'Discards irrelevant records from historical performance data list'
       parameter-list:
       sub-function-list:
@@ -525,7 +600,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-250'
     capability:
-      function-name: 'p1CalculateInterfacePmDataQuality'
+      function-name: '{derived from dpmdp-1-2-0-string-p-183/stringValue}'
       function-description: 'Calculates the PM data quality'
       parameter-list:
       sub-function-list:
@@ -537,9 +612,17 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-270'
     capability:
-      function-name: 'p3CreateResultCc'
+      function-name: '{derived from dpmdp-1-2-0-string-p-153/stringValue}'
       function-description: 'Composes the resultCc from the rawCc'
       parameter-list:
+        - parameter: 'dpmdp-1-2-0-string-p-271'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-272'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-273'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-274'
+          owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-300'
         - 'dpmdp-1-2-0-function-p-350'
@@ -548,12 +631,36 @@ profile-instances:
     configuration:
       is-active: true
 
+  # functionNames for p3CreateResultCc
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-271'
+    capability:
+      string-name: 'prepareTxModesFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-272'
+    capability:
+      string-name: 'iterateAiPmSlicesFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-273'
+    capability:
+      string-name: 'iterateEcPmSlicesFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-274'
+    capability:
+      string-name: 'removeOutOfRangeTempFunction'
+      purpose: 'subfunction name'
 
   # p2PrepareTxModes
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-300'
     capability:
-      function-name: 'p2PrepareTxModes'
+      function-name: '{derived from dpmdp-1-2-0-string-p-271/stringValue}'
       function-description: 'Prepares the transmission mode list by removing unused transmission modes and completing used ones with AirInterface capacity'
       parameter-list:
       sub-function-list:
@@ -573,14 +680,19 @@ profile-instances:
     configuration:
       is-active: true
 
-
   # p2IterateAiPmSlices
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-350'
     capability:
-      function-name: 'p2IterateAiPmSlices'
+      function-name: '{derived from dpmdp-1-2-0-string-p-272/stringValue}'
       function-description: 'Iterates through all AirInterface historical performance data slices and calls the processing Functions'
       parameter-list:
+        - parameter: 'dpmdp-1-2-0-string-p-351'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-352'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-353'
+          owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-360'
         - 'dpmdp-1-2-0-function-p-380'
@@ -588,24 +700,47 @@ profile-instances:
     configuration:
       is-active: true
 
+  # subfunction names for p2IterateAiPmSlices
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-351'
+    capability:
+      string-name: 'capacityCalculationFunction'
+      purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1CalculateIntervalCapacity'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-351'
+    capability:
+      string-name: 'removeOutOfRangeLevelsFunction'
+      purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1RemoveOutOfRangeLevelValues'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-351'
+    capability:
+      string-name: 'removeDefaultValueFunction'
+      purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1RemoveDefaultValues'
 
   # p1CalculateIntervalCapacity
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-360'
     capability:
-      function-name: 'p1CalculateIntervalCapacity'
+      function-name: '{derived from dpmdp-1-2-0-string-p-351/stringValue}'
       function-description: 'Calculates the average capacity provided by an AirInterface within a given interval'
       parameter-list:
       sub-function-list:
     configuration:
       is-active: true
 
-
   # p1RemoveOutOfRangeLevels
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-380'
     capability:
-      function-name: 'p1RemoveOutOfRangeLevels'
+      function-name: '{derived from dpmdp-1-2-0-string-p-352/stringValue}'
       function-description: 'Removes out-of-range level attributes from a performance data slice'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-381'
@@ -652,12 +787,11 @@ profile-instances:
     configuration:
       string-value: '-10'
 
-
   # p1RemoveDefaultValues
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-410'
     capability:
-      function-name: 'p1RemoveDefaultValues'
+      function-name: '{derived from dpmdp-1-2-0-string-p-353/stringValue}'
       function-description: 'Deletes attributes with default values from the transferred object'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-411'
@@ -883,9 +1017,19 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-440'
     capability:
-      function-name: 'p2IterateEcPmSlices'
+      function-name: '{derived from dpmdp-1-2-0-string-p-273/stringValue}'
       function-description: 'Iterates through all EthernetContainer historical performance data slices and calls the processing Functions'
       parameter-list:
+        - parameter: 'dpmdp-1-2-0-string-p-441'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-442'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-443'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-444'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-445'
+          owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-450'
         - 'dpmdp-1-2-0-function-p-460'
@@ -895,24 +1039,53 @@ profile-instances:
     configuration:
       is-active: true
 
+  # subfunction names for p2IterateEcPmSlices
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-441'
+    capability:
+      string-name: 'removeDefaultValueFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-442'
+    capability:
+      string-name: 'calculateEthKpiFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-443'
+    capability:
+      string-name: 'calculateUtilizationFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-444'
+    capability:
+      string-name: 'categorizeDateVolumeFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-445'
+    capability:
+      string-name: 'calculateBhFunction'
+      purpose: 'subfunction name'
 
   # p1CalculateEthernetKpis
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-450'
     capability:
-      function-name: 'p1CalculateEthernetKpis'
+      function-name: '{derived from dpmdp-1-2-0-string-p-442/stringValue}'
       function-description: 'Adds Ethernet KPIs to the historicalPerformanceData set'
       parameter-list:
       sub-function-list:
     configuration:
       is-active: true
 
-
   # p1RemoveDefaultValues
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-460'
     capability:
-      function-name: 'p1RemoveDefaultValues'
+      function-name: '{derived from dpmdp-1-2-0-string-p-441/stringValue}'
       function-description: 'Deletes attributes with default values from the transferred object'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-461'
@@ -1154,7 +1327,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-500'
     capability:
-      function-name: 'p2CalculateUtilization'
+      function-name: '{derived from dpmdp-1-2-0-string-p-443/stringValue}'
       function-description: 'Calculates utilization of the aggregated physical resources in a performance data slice'
       parameter-list:
       sub-function-list:
@@ -1166,7 +1339,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-510'
     capability:
-      function-name: 'p1CategorizeDataVolume'
+      function-name: '{derived from dpmdp-1-2-0-string-p-444/stringValue}'
       function-description: 'Categorizes 15min PM data and stores info in status for Busy Hour computation'
       parameter-list:
       sub-function-list:
@@ -1178,7 +1351,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-520'
     capability:
-      function-name: 'p1CalculateBusyHourPerformanceIndicators'
+      function-name: '{derived from dpmdp-1-2-0-string-p-445/stringValue}'
       function-description: 'Calculates Busy Hour performance indicators from status info'
       parameter-list:
       sub-function-list:
@@ -1190,7 +1363,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-530'
     capability:
-      function-name: 'p1RemoveOutOfRangeTemperature'
+      function-name: '{derived from dpmdp-1-2-0-string-p-274/stringValue}'
       function-description: 'Deletes temperature attributes with values outside pre-defined range from equipment'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-531'
@@ -1222,7 +1395,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-540'
     capability:
-      function-name: 'p2FormattingOutputApt'
+      function-name: '{derived from dpmdp-1-2-0-string-p-154/stringValue}'
       function-description: 'Transforms the resultCc into aptOutputFormat'
       parameter-list:
       sub-function-list:
@@ -1234,12 +1407,14 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-550'
     capability:
-      function-name: 'p2FormattingOutputOnf'
+      function-name: '{derived from dpmdp-1-2-0-string-p-155/stringValue}'
       function-description: 'Creates the onfOutputFormat from resultCc'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-551'
           owner: 'platform'
         - parameter: 'dpmdp-1-2-0-string-p-552'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-553'
           owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-560'
@@ -1262,12 +1437,20 @@ profile-instances:
     configuration:
       string-value: 'equipment-augment-1-0:control-construct-pac;equipment;logical-termination-point;batch-timestamp'
 
+  # subfunction name for p2FormattingOutputOnf
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-553'
+    capability:
+      string-name: 'extractionFunctionName'
+      purpose: 'subfunctionName'
+    configuration:
+      string-value: 'p1ExtractData'
 
   # p1ExtractData
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-560'
     capability:
-      function-name: 'p1ExtractData'
+      function-name: '{derived from dpmdp-1-2-0-string-p-553/stringValue}'
       function-description: 'Filters a provided data structure according to a provided fields filter string and returns the filtered data structure'
       parameter-list:
       sub-function-list:
@@ -1279,7 +1462,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-600'
     capability:
-      function-name: 'p1TransmittingKafka'
+      function-name: '{derived from dpmdp-1-2-0-string-p-156/stringValue}'
       function-description: 'Transfers outputFormats to their respective KafkaClient'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-601'
@@ -1359,7 +1542,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-620'
     capability:
-      function-name: 'p2Storing'
+      function-name: '{derived from dpmdp-1-2-0-string-p-157/stringValue}'
       function-description: 'Stores the resultCc into the DataStore'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-621'

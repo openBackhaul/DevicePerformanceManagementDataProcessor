@@ -80,7 +80,7 @@ x-javascript-interface:
                 - 'pmDataQuality could not be provided'
                 - 'general processing error'
     processing:
-      p1LoadOffsetsAndStatusData:
+      [/process-device/loadOffsetsAndStatusFunction]:
         input:
           required: true
           content:
@@ -126,7 +126,7 @@ x-javascript-interface:
               application/json:
                 schema:
                   type: string
-      p2LoadRawCc:
+      [/process-device/loadRawCcFunction]:
         input:
           required: true
           content:
@@ -189,7 +189,7 @@ x-javascript-interface:
               application/json:
                 schema:
                   type: string
-      p3CreateResultCc:
+      [/process-device/createResultCcFunction]:
         input:
           required: true
           content:
@@ -238,7 +238,7 @@ x-javascript-interface:
               application/json:
                 schema:
                   type: string
-      p1FormattingOutputApt:
+      [/process-device/formatOutputAptFunction]:
         input:
           required: true
           content:
@@ -278,7 +278,7 @@ x-javascript-interface:
               application/json:
                 schema:
                   type: string
-      p2FormattingOutputOnf:
+      [/process-device/formatOutputOnfFunction]:
         input:
           required: true
           content:
@@ -332,7 +332,7 @@ x-javascript-interface:
               application/json:
                 schema:
                   type: string
-      p1TransmittingKafka:
+      [/process-device/transmitKafkaFunction]:
         input:
           required: true
           content:
@@ -369,7 +369,7 @@ x-javascript-interface:
               application/json:
                 schema:
                   type: string
-      p2Storing:
+      [/process-device/storingFunction]:
         input:
           required: true
           content:

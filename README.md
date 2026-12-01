@@ -33,6 +33,9 @@ These changes e.g. include:
 - added configuration parameters for Kafka handling
 - changed wrong Ethernet counter types in resultCc and APT output format
 - type change from string to integer for several Ethernet counters (#418)
+- subfunction names and calls have been parametrized for the following functions (see #419): p3ProcesssDevice, p3LoadRawCc, p3CreateResultCc, p2IterateAiPmSlices, p2IterateEcPmSlices, p2FormattingOutputOnf
+  - subfunction names are parameters of a function
+  - the subfunction list still lists the subfunctions, but in related function profileInstances the function name is derived from the parameterList values of parent function
 
 Details on changes are found in [DPMDP v1.2.0_spec](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/milestone/8).  
 

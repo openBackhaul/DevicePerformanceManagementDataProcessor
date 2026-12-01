@@ -8,11 +8,11 @@ end title
 participant "p2CreateResultCc\n" as cur
 
 participant "p2IterateEcPmSlices\n" as iterateSlices
-participant "p1Remove\nDefaultValues" as p1RemDefault
-participant "p1Calculate\nEthernetKpis" as intCC
-participant "p2Calculate\nUtilization" as p2CalcUtil
-participant "p1CategorizeDataVolume\n" as p1CatDataVo
-participant "p1CalculateBusyHour\nPerformanceIndicators" as p1CalcBH
+participant "<i>removeDefaultValueFunction</i>\n(e.g. p1Remove\nDefaultValues)" as p1RemDefault
+participant "<i>calculateEthKpiFunction</i>\n(e.g. p1Calculate\nEthernetKpis)" as intCC
+participant "<i>calculateUtilizationFunction</i>\n(e.g. p2Calculate\nUtilization)" as p2CalcUtil
+participant "<i>categorizeDateVolumeFunction</i>\n(e.g. p1CategorizeDataVolume)\n" as p1CatDataVo
+participant "<i>calculateBhFunction</i>\n(e.g. p1CalculateBusyHour\nPerformanceIndicators)" as p1CalcBH
 
 cur -> iterateSlices : { parameters,\n[historicalPerformanceDataList],\n{aggregationGroup},\n{resultCc},\n{interfaceStatus},\nuuidOfEthernetContainer }
 activate iterateSlices
@@ -20,7 +20,7 @@ activate iterateSlices
   loop FOR [historicalPerformanceDataList]   (15min slices to be processed first)
 
     ' remove default values
-    iterateSlices -> p1RemDefault : { {/parameters/sub-function=p1RemoveDefaultValues},\n{performance-data} }
+    iterateSlices -> p1RemDefault : { {/parameters/sub-function=removeDefaultValueFunction},\n{performance-data} }
     activate p1RemDefault
       note over p1RemDefault
         Deletes default values
