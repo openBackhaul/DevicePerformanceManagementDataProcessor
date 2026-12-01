@@ -835,7 +835,20 @@
             "function-profile-capability": {
               "function-name": "p3LoadRawCc",
               "function-description": "Reads ControlConstruct of a device from MWDI ES Replica and filters non-relevant or already processed data",
-              "parameter-list": [],
+              "parameter-list": [
+                  {
+                    "parameter": "dpmdp-1-2-0-string-p-181",
+                    "owner": "platform"
+                  },
+                  {
+                    "parameter": "dpmdp-1-2-0-string-p-182",
+                    "owner": "platform"
+                  },
+                  {
+                    "parameter": "dpmdp-1-2-0-string-p-183",
+                    "owner": "platform"
+                  }
+              ],
               "sub-function-list": [
                 "dpmdp-1-2-0-function-p-210",
                 "dpmdp-1-2-0-function-p-240",
@@ -844,6 +857,36 @@
             },
             "function-profile-configuration": {
               "is-active": true
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-181",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "reduceDataFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-182",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "discardIrrelevantPmRecordsFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-183",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "calcInterfacePmDataQualityFunction",
+              "purpose": "subfunction name"
             }
           }
         },
@@ -865,7 +908,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1ReduceData",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-181/stringValue}",
               "function-description": "Filters a provided data structure according to a provided fields filter string and returns the filtered data structure",
               "parameter-list": [
                 {
@@ -885,7 +928,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p2DiscardIrrelevantPmRecords",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-181/stringValue}",
               "function-description": "Discards irrelevant records from historical performance data list",
               "parameter-list": [],
               "sub-function-list": []
@@ -900,7 +943,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1CalculateInterfacePmDataQuality",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-183/stringValue}",
               "function-description": "Calculates the PM data quality",
               "parameter-list": [],
               "sub-function-list": []

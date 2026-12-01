@@ -481,6 +481,12 @@ profile-instances:
       function-name: 'p3LoadRawCc'
       function-description: 'Reads ControlConstruct of a device from MWDI ES Replica and filters non-relevant or already processed data'
       parameter-list:
+      - parameter: 'dpmdp-1-2-0-string-p-181'
+        owner: 'platform'
+      - parameter: 'dpmdp-1-2-0-string-p-182'
+        owner: 'platform'
+      - parameter: 'dpmdp-1-2-0-string-p-183'
+        owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-210'
         - 'dpmdp-1-2-0-function-p-240'
@@ -488,11 +494,30 @@ profile-instances:
     configuration:
       is-active: true
 
+  # functionNames for p3LoadRawCc
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-181'
+    capability:
+      string-name: 'reduceDataFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-182'
+    capability:
+      string-name: 'discardIrrelevantPmRecordsFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-183'
+    capability:
+      string-name: 'calcInterfacePmDataQualityFunction'
+      purpose: 'subfunction name'
+
   # p1ReduceData
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-210'
     capability:
-      function-name: 'p1ReduceData'
+      function-name: '{derived from dpmdp-1-2-0-string-p-181/stringValue}'
       function-description: 'Filters a provided data structure according to a provided fields filter string and returns the filtered data structure'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-211'
@@ -513,7 +538,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-240'
     capability:
-      function-name: 'p2DiscardIrrelevantPmRecords'
+      function-name: '{derived from dpmdp-1-2-0-string-p-182/stringValue}'
       function-description: 'Discards irrelevant records from historical performance data list'
       parameter-list:
       sub-function-list:
@@ -525,7 +550,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-250'
     capability:
-      function-name: 'p1CalculateInterfacePmDataQuality'
+      function-name: '{derived from dpmdp-1-2-0-string-p-183/stringValue}'
       function-description: 'Calculates the PM data quality'
       parameter-list:
       sub-function-list:
