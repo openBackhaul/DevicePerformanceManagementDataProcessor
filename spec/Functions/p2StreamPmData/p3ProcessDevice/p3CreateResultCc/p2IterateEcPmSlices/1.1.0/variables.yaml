@@ -109,3 +109,33 @@ iterate-ec-pm-slices:
       description: >
         'UUID of the EthernetContainer that gets currently processed
         from {$input#/uuid-of-ethernet-container}'
+
+    removeDefaultValueFunction:
+      type: string
+      description: >
+        'from [iterate-ec-pm-slices/parameters/parameter=*/purpose] == subfunction name AND
+        [iterate-ec-pm-slices/parameters/parameter=*/string-name] == removeDefaultValueFunction'
+
+    calculateEthKpiFunction:
+      type: string
+      description: >
+        'from [iterate-ec-pm-slices/parameters/parameter=*/purpose] == subfunction name AND
+        [iterate-ec-pm-slices/parameters/parameter=*/string-name] == calculateEthKpiFunction'
+
+    calculateUtilizationFunction:
+      type: string
+      description: >
+        'from [iterate-ec-pm-slices/parameters/parameter=*/purpose] == subfunction name AND
+        [iterate-ec-pm-slices/parameters/parameter=*/string-name] == calculateUtilizationFunction'
+
+    categorizeDateVolumeFunction:
+      type: string
+      description: >
+        'from [iterate-ec-pm-slices/parameters/parameter=*/purpose] == subfunction name AND
+        [iterate-ec-pm-slices/parameters/parameter=*/string-name] == categorizeDateVolumeFunction'
+
+    calculateBhFunction:
+      type: string
+      description: >
+        'from [iterate-ec-pm-slices/parameters/parameter=*/purpose] == subfunction name AND
+        [iterate-ec-pm-slices/parameters/parameter=*/string-name] == calculateBhFunction'

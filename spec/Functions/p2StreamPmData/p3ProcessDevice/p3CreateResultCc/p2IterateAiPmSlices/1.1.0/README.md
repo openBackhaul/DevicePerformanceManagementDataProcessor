@@ -22,11 +22,11 @@ Please find a detailed description of the [variables](./variables.yaml).
 
 ## Parameters
 
-Just passing through parameters to sub-functions.  
+Also passing through parameters to sub-functions.  
 
-| Parameter Name               | Description                                                                                                                                                                                                  |
-|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [subFunctionName]            | Special usage of the Parameters. For all Parameters with purpose==subfunctionName, attribute value contains the name of the subfunction to be called, multiple subfunctions are differentiated by stringName |
+| Parameter Name               | Description                                                                                                                                                                                                   |
+|------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [subfunctionName]            | Special usage of the Parameters. For all Parameters with purpose==subfunction name, attribute value contains the name of the subfunction to be called, multiple subfunctions are differentiated by stringName |
 
 
 ## NPM Module
