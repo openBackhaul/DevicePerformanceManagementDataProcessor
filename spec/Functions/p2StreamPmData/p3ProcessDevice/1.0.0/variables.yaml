@@ -33,6 +33,48 @@ process-device:
         'DataStore ElasticSearch address
         from {$input#/data-store-es-client}'
 
+    loadOffsetsAndStatusFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == loadOffsetsAndStatusFunction'
+
+    loadRawCcFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == loadRawCcFunction'
+
+    createResultCcFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == createResultCcFunction'
+
+    formatOutputAptFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == formatOutputAptFunction'
+
+    formatOutputOnfFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == formatOutputOnfFunction'
+
+    transmitKafkaFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == transmitKafkaFunction'
+
+    storingFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == storingFunction'
+
     offsets:
       type: array
       description: >

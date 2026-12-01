@@ -7,13 +7,13 @@ end title
 
 participant "p2StreamPmData\n" as requestor
 participant "p3ProcessDevice\n" as cur
-participant "p1LoadOffsets\nAndStatusData" as p1Offset
-participant "p3LoadRawCc\n" as p3AddRaw
-participant "p3CreateResultCc\n" as p3CreateResCc
-participant "p2Formatting\nOutputApt" as p2OutputApt
-participant "p2Formatting\nOutputOnf" as p2OutputOnf
-participant "p1Transmitting\nKafka" as p1Trans
-participant "p2Storing\n" as p2Store
+participant "<i>loadOffsetsAndStatusFunction</i>\n(e.g. p1LoadOffsets\nAndStatusData)" as p1Offset
+participant "<i>loadRawCcFunction</i>\n(e.g. p3LoadRawCc\n)" as p3AddRaw
+participant "<i>createResultCcFunction</i>\n(e.g. p3CreateResultCc\n)" as p3CreateResCc
+participant "<i>formatOutputAptFunction</i>\n(e.g. p2Formatting\nOutputApt)" as p2OutputApt
+participant "<i>formatOutputOnfFunction</i>\n(e.g. p2Formatting\nOutputOnf)" as p2OutputOnf
+participant "<i>transmitKafkaFunction</i>\n(e.g. p1Transmitting\nKafka)" as p1Trans
+participant "<i>storingFunction</i>\n(e.g. p2Storing\n)" as p2Store
 
 requestor -> cur : { {parameters},\n{configFile},\nmountName,\n{mwdiEsClient},\n{dataStoreEsClient} }
 activate cur
@@ -31,7 +31,7 @@ activate cur
   deactivate p1Offset
 
   'LoadRawCc
-  cur -> p3AddRaw : { {/parameters/sub-function=p2LoadRawCc},\n{mwdiEsClient},\nmountName,\n[offsets] }
+  cur -> p3AddRaw : { {/parameters/sub-function=loadRawCcFunction},\n{mwdiEsClient},\nmountName,\n[offsets] }
   activate p3AddRaw
 
     note over p3AddRaw
@@ -61,7 +61,7 @@ activate cur
   end note
 
   'CreateResultCc
-  cur -> p3CreateResCc : { {/parameters/sub-function=p3CreateResultCc},\n{rawCc},\n[statusData] }
+  cur -> p3CreateResCc : { {/parameters/sub-function=createResultCcFunction},\n{rawCc},\n[statusData] }
   activate p3CreateResCc
 
     note over p3CreateResCc
@@ -86,7 +86,7 @@ activate cur
   deactivate p2OutputApt
 
   'FormattingOutputOnf
-  cur -> p2OutputOnf : { {/parameters/sub-function=p2FormattingOutputOnf},\n{resultCc} }
+  cur -> p2OutputOnf : { {/parameters/sub-function=formatOutputOnfFunction},\n{resultCc} }
   activate p2OutputOnf
 
     note over p2OutputOnf
@@ -98,7 +98,7 @@ activate cur
   deactivate p2OutputOnf
 
   'TransmittingKafka
-  cur -> p1Trans : { {/parameters/sub-function=p1TransmittingKafka},\n{configFile},\n[outputFormat] }
+  cur -> p1Trans : { {/parameters/sub-function=transmitKafkaFunction},\n{configFile},\n[outputFormat] }
   activate p1Trans
 
     note over p1Trans
@@ -110,7 +110,7 @@ activate cur
   deactivate p1Trans
 
   'Storing
-  cur -> p2Store : { {/parameters/sub-function=p2Storing},\n{dataStoreEsClient},\n{resultCc},\n[offsets],\n[statusData] }
+  cur -> p2Store : { {/parameters/sub-function=storingFunction},\n{dataStoreEsClient},\n{resultCc},\n[offsets],\n[statusData] }
   activate p2Store
 
     note over p2Store
