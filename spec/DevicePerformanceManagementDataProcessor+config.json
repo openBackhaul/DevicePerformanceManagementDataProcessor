@@ -262,7 +262,36 @@
             "function-profile-capability": {
               "function-name": "p2StreamPmData",
               "function-description": "Cyclically triggers the replication of MWDI and initiates the processing of the PM data",
-              "parameter-list": [],
+              "parameter-list": [
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-151",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-152",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-153",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-154",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-155",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-156",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-157",
+                  "owner": "platform"
+                }
+              ],
               "sub-function-list": [
                 "dpmdp-1-2-0-function-p-030",
                 "dpmdp-1-2-0-function-p-060",
@@ -275,6 +304,76 @@
             },
             "function-profile-configuration": {
               "is-active": true
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-151",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "loadOffsetsAndStatusFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-152",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "loadRawCcFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-153",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "createResultCcFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-154",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "formatOutputAptFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-155",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "formatOutputOnfFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-156",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "transmitKafkaFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-157",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "storingFunction",
+              "purpose": "subfunction name"
             }
           }
         },
@@ -818,7 +917,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1LoadOffsetsAndStatusData",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-151/stringValue}",
               "function-description": "Reads offset and status data from dataStore",
               "parameter-list": [],
               "sub-function-list": []
@@ -833,7 +932,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p3LoadRawCc",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-152/stringValue}",
               "function-description": "Reads ControlConstruct of a device from MWDI ES Replica and filters non-relevant or already processed data",
               "parameter-list": [
                   {
@@ -958,7 +1057,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p3CreateResultCc",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-153/stringValue}",
               "function-description": "Composes the resultCc from the rawCc",
               "parameter-list": [
                 {
@@ -2227,7 +2326,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p2FormattingOutputApt",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-154/stringValue}",
               "function-description": "Transforms the resultCc into aptOutputFormat",
               "parameter-list": [],
               "sub-function-list": []
@@ -2242,7 +2341,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p2FormattingOutputOnf",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-155/stringValue}",
               "function-description": "Creates onfOutputFormats from resultCc",
               "parameter-list": [
                 {
@@ -2326,7 +2425,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1TransmittingKafka",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-156/stringValue}",
               "function-description": "Transfers outputFormats to their respective KafkaClient",
               "parameter-list": [
                 {
@@ -2456,7 +2555,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p2Storing",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-157/stringValue}",
               "function-description": "Stores the resultCc into the DataStore",
               "parameter-list": [
                 {
