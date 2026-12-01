@@ -105,7 +105,7 @@ x-javascript-interface:
                       - 'data structure is missing or invalid'
                       - 'elasticSearch read error'
                       - 'general processing error during reading'
-      p1ReduceData:
+      [/load-raw-cc/reduceDataFunction]:
         input:
           required: true
           content:
@@ -144,7 +144,7 @@ x-javascript-interface:
               application/json:
                 schema:
                   type: string
-      p2DiscardIrrelevantPmRecords:
+      [/load-raw-cc/discardIrrelevantPmRecordsFunction]:
         input:
           required: true
           content:
@@ -253,7 +253,7 @@ x-javascript-interface:
                       - 'batchTimestamp invalid'
                       - 'batchTimestamp could not be provided'
                       - 'general processing error'
-      p1CalculateInterfacePmDataQuality:
+      [/load-raw-cc/calcInterfacePmDataQualityFunction]:
         input:
           required: true
           content:

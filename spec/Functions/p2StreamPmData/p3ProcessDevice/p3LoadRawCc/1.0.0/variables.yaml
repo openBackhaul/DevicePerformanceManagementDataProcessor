@@ -72,6 +72,24 @@ load-raw-cc:
                             for uuid = uuid of the interface being processed during the current loop iteration
                             overwritten from [/load-raw-cc/new-most-recent-period-end-time-24]'
 
+    reduceDataFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == reduceDataFunction'
+
+    discardIrrelevantPmRecordsFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == discardIrrelevantPmRecordsFunction'
+
+    calcInterfacePmDataQualityFunction:
+      type: string
+      description: >
+        'from [process-device/parameters/parameter=*/purpose] == subfunction name AND
+        [process-device/parameters/parameter=*/string-name] == calcInterfacePmDataQualityFunction'
+
     mwdi-url:
       type: string
       description: >

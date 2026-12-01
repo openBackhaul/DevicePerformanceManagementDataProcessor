@@ -8,9 +8,9 @@ end title
 participant "p3ProcessDevice\n" as requestor
 participant "p3LoadRawCc\n" as cur
 database "MWDI ES" as MwdiEs
-participant "p1ReduceData\n" as fieldsFilter
-participant "p2DiscardIrrelevant\nPmRecords" as filterPm
-participant "p1CalculateInterface\nPmDataQuality" as calPmQual
+participant "<i>reduceDataFunction</i>\n(e.g. p1ReduceData\n)" as fieldsFilter
+participant "<i>discardIrrelevantPmRecordsFunction</i>\n(e.g. p2DiscardIrrelevant\nPmRecords)" as filterPm
+participant "<i>calcInterfacePmDataQualityFunction</i>\n(e.g. p1CalculateInterface\nPmDataQuality)" as calPmQual
 
 requestor -> cur: { {parameters},\n{mwdiEsClient},\nmountName,\n[offsets] }
 activate cur
