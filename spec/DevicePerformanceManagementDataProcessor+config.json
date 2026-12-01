@@ -917,7 +917,24 @@
             "function-profile-capability": {
               "function-name": "p3CreateResultCc",
               "function-description": "Composes the resultCc from the rawCc",
-              "parameter-list": [],
+              "parameter-list": [
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-271",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-272",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-273",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-274",
+                  "owner": "platform"
+                }
+              ],
               "sub-function-list": [
                 "dpmdp-1-2-0-function-p-300",
                 "dpmdp-1-2-0-function-p-350",
@@ -931,11 +948,51 @@
           }
         },
         {
+          "uuid": "dpmdp-1-2-0-string-p-271",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "prepareTxModesFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-272",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "iterateAiPmSlicesFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-273",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "iterateEcPmSlicesFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-274",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "removeOutOfRangeTempFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
           "uuid": "dpmdp-1-2-0-function-p-300",
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p2PrepareTxModes",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-271/stringValue}",
               "function-description": "Prepares the transmission mode list by removing unused transmission modes and completing used ones with AirInterface capacity",
               "parameter-list": [],
               "sub-function-list": [
@@ -967,7 +1024,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p2IterateAiPmSlices",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-272/stringValue}",
               "function-description": "Iterates through all AirInterface historical performance data slices and calls the processing Functions",
               "parameter-list": [
                 {
@@ -1514,7 +1571,7 @@
           }
         },
         {
-          "uuid": "dpmdp-1-2-0-function-p-440",
+          "uuid": "{derived from dpmdp-1-2-0-string-p-273/stringValue}",
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
@@ -1610,7 +1667,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "derived from dpmdp-1-2-0-string-p-442/stringValue",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-442/stringValue}",
               "function-description": "Adds Ethernet KPIs to the historicalPerformanceData set",
               "parameter-list": [],
               "sub-function-list": []
@@ -1625,7 +1682,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "derived from dpmdp-1-2-0-string-p-441/stringValue",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-441/stringValue}",
               "function-description": "Deletes attributes with default values from the transferred object",
               "parameter-list": [
                 {
@@ -2032,7 +2089,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "derived from dpmdp-1-2-0-string-p-443/stringValue",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-443/stringValue}",
               "function-description": "Calculates utilization of the aggregated physical resources in a performance data slice",
               "parameter-list": [],
               "sub-function-list": []
@@ -2047,7 +2104,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "derived from dpmdp-1-2-0-string-p-444/stringValue",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-444/stringValue}",
               "function-description": "Categorizes 15min PM data and stores info in status for Busy Hour computation",
               "parameter-list": [],
               "sub-function-list": []
@@ -2062,7 +2119,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "derived from dpmdp-1-2-0-string-p-445/stringValue",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-445/stringValue}",
               "function-description": "Calculates Busy Hour performance indicators from status info",
               "parameter-list": [],
               "sub-function-list": []
@@ -2077,7 +2134,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1RemoveOutOfRangeTemperature",
+              "function-name": "{derived from dpmdp-1-2-0-string-p-274/stringValue}",
               "function-description": "Deletes temperature attributes with values outside pre-defined range from equipment",
               "parameter-list": [
                 {

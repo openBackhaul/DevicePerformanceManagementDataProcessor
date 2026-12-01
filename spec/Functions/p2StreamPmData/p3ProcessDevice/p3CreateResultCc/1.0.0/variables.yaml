@@ -53,6 +53,30 @@ create-result-cc:
                             'UUID of the interface (EthernetContainer)
                             if to be initialized, from [/create-result-cc/ethernet-container-uuid[n]]'
 
+    prepareTxModesFunction:
+      type: string
+      description: >
+        'from [create-result-cc/parameters/parameter=*/purpose] == subfunction name AND
+        [create-result-cc/parameters/parameter=*/string-name] == prepareTxModesFunction'
+
+    iterateAiPmSlicesFunction:
+      type: string
+      description: >
+        'from [create-result-cc/parameters/parameter=*/purpose] == subfunction name AND
+        [create-result-cc/parameters/parameter=*/string-name] == iterateAiPmSlicesFunction'
+
+    iterateEcPmSlicesFunction:
+      type: string
+      description: >
+        'from [create-result-cc/parameters/parameter=*/purpose] == subfunction name AND
+        [create-result-cc/parameters/parameter=*/string-name] == iterateEcPmSlicesFunction'
+
+    removeOutOfRangeTempFunction:
+      type: string
+      description: >
+        'from [create-result-cc/parameters/parameter=*/purpose] == subfunction name AND
+        [create-result-cc/parameters/parameter=*/string-name] == removeOutOfRangeTempFunction'
+
     air-interface-uuid:
       type: array
       description: >
