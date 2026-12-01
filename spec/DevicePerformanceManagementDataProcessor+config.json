@@ -1520,7 +1520,28 @@
             "function-profile-capability": {
               "function-name": "p2IterateEcPmSlices",
               "function-description": "Iterates through all EthernetContainer historical performance data slices and calls the processing Functions",
-              "parameter-list": [],
+              "parameter-list": [
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-441",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-442",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-443",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-444",
+                  "owner": "platform"
+                },
+                {
+                  "parameter": "dpmdp-1-2-0-string-p-445",
+                  "owner": "platform"
+                }
+              ],
               "sub-function-list": [
                 "dpmdp-1-2-0-function-p-450",
                 "dpmdp-1-2-0-function-p-460",
@@ -1535,11 +1556,61 @@
           }
         },
         {
+          "uuid": "dpmdp-1-2-0-string-p-441",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "removeDefaultValueFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-442",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "calculateEthKpiFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-443",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "calculateUtilizationFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-444",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "categorizeDateVolumeFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
+          "uuid": "dpmdp-1-2-0-string-p-445",
+          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
+          "string-profile-1-0:string-profile-pac": {
+            "string-profile-capability": {
+              "string-name": "calculateBhFunction",
+              "purpose": "subfunction name"
+            }
+          }
+        },
+        {
           "uuid": "dpmdp-1-2-0-function-p-450",
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1CalculateEthernetKpis",
+              "function-name": "derived from dpmdp-1-2-0-string-p-442/stringValue",
               "function-description": "Adds Ethernet KPIs to the historicalPerformanceData set",
               "parameter-list": [],
               "sub-function-list": []
@@ -1554,7 +1625,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1RemoveDefaultValues",
+              "function-name": "derived from dpmdp-1-2-0-string-p-441/stringValue",
               "function-description": "Deletes attributes with default values from the transferred object",
               "parameter-list": [
                 {
@@ -1961,7 +2032,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p2CalculateUtilization",
+              "function-name": "derived from dpmdp-1-2-0-string-p-443/stringValue",
               "function-description": "Calculates utilization of the aggregated physical resources in a performance data slice",
               "parameter-list": [],
               "sub-function-list": []
@@ -1976,7 +2047,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1CategorizeDataVolume",
+              "function-name": "derived from dpmdp-1-2-0-string-p-444/stringValue",
               "function-description": "Categorizes 15min PM data and stores info in status for Busy Hour computation",
               "parameter-list": [],
               "sub-function-list": []
@@ -1991,7 +2062,7 @@
           "profile-name": "function-profile-1-0:PROFILE_NAME_TYPE_FUNCTION_PROFILE",
           "function-profile-1-0:function-profile-pac": {
             "function-profile-capability": {
-              "function-name": "p1CalculateBusyHourPerformanceIndicators",
+              "function-name": "derived from dpmdp-1-2-0-string-p-445/stringValue",
               "function-description": "Calculates Busy Hour performance indicators from status info",
               "parameter-list": [],
               "sub-function-list": []

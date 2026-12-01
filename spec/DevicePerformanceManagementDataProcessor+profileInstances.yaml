@@ -573,7 +573,6 @@ profile-instances:
     configuration:
       is-active: true
 
-
   # p2IterateAiPmSlices
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-350'
@@ -594,11 +593,12 @@ profile-instances:
     configuration:
       is-active: true
 
+  # subfunction names for p2IterateAiPmSlices
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-351'
     capability:
       string-name: 'capacityCalculationFunction'
-      purpose: 'Subfunction name'
+      purpose: 'subfunction name'
     configuration:
       string-value: 'p1CalculateIntervalCapacity'
 
@@ -606,7 +606,7 @@ profile-instances:
     uuid: 'dpmdp-1-2-0-string-p-351'
     capability:
       string-name: 'removeOutOfRangeLevelsFunction'
-      purpose: 'Subfunction name'
+      purpose: 'subfunction name'
     configuration:
       string-value: 'p1RemoveOutOfRangeLevelValues'
 
@@ -614,7 +614,7 @@ profile-instances:
     uuid: 'dpmdp-1-2-0-string-p-351'
     capability:
       string-name: 'removeDefaultValueFunction'
-      purpose: 'Subfunction name'
+      purpose: 'subfunction name'
     configuration:
       string-value: 'p1RemoveDefaultValues'
 
@@ -679,7 +679,6 @@ profile-instances:
       purpose: 'Upper bound of valid values of the receive level'
     configuration:
       string-value: '-10'
-
 
   # p1RemoveDefaultValues
   - profile-name: 'FunctionProfile'
@@ -914,6 +913,16 @@ profile-instances:
       function-name: 'p2IterateEcPmSlices'
       function-description: 'Iterates through all EthernetContainer historical performance data slices and calls the processing Functions'
       parameter-list:
+        - parameter: 'dpmdp-1-2-0-string-p-441'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-442'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-443'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-444'
+          owner: 'platform'
+        - parameter: 'dpmdp-1-2-0-string-p-445'
+          owner: 'platform'
       sub-function-list:
         - 'dpmdp-1-2-0-function-p-450'
         - 'dpmdp-1-2-0-function-p-460'
@@ -923,24 +932,53 @@ profile-instances:
     configuration:
       is-active: true
 
+  # subfunction names for p2IterateEcPmSlices
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-441'
+    capability:
+      string-name: 'removeDefaultValueFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-442'
+    capability:
+      string-name: 'calculateEthKpiFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-443'
+    capability:
+      string-name: 'calculateUtilizationFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-444'
+    capability:
+      string-name: 'categorizeDateVolumeFunction'
+      purpose: 'subfunction name'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-445'
+    capability:
+      string-name: 'calculateBhFunction'
+      purpose: 'subfunction name'
 
   # p1CalculateEthernetKpis
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-450'
     capability:
-      function-name: 'p1CalculateEthernetKpis'
+      function-name: 'derived from dpmdp-1-2-0-string-p-442/stringValue'
       function-description: 'Adds Ethernet KPIs to the historicalPerformanceData set'
       parameter-list:
       sub-function-list:
     configuration:
       is-active: true
 
-
   # p1RemoveDefaultValues
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-460'
     capability:
-      function-name: 'p1RemoveDefaultValues'
+      function-name: 'derived from dpmdp-1-2-0-string-p-441/stringValue'
       function-description: 'Deletes attributes with default values from the transferred object'
       parameter-list:
         - parameter: 'dpmdp-1-2-0-string-p-461'
@@ -1182,7 +1220,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-500'
     capability:
-      function-name: 'p2CalculateUtilization'
+      function-name: 'derived from dpmdp-1-2-0-string-p-443/stringValue'
       function-description: 'Calculates utilization of the aggregated physical resources in a performance data slice'
       parameter-list:
       sub-function-list:
@@ -1194,7 +1232,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-510'
     capability:
-      function-name: 'p1CategorizeDataVolume'
+      function-name: 'derived from dpmdp-1-2-0-string-p-444/stringValue'
       function-description: 'Categorizes 15min PM data and stores info in status for Busy Hour computation'
       parameter-list:
       sub-function-list:
@@ -1206,7 +1244,7 @@ profile-instances:
   - profile-name: 'FunctionProfile'
     uuid: 'dpmdp-1-2-0-function-p-520'
     capability:
-      function-name: 'p1CalculateBusyHourPerformanceIndicators'
+      function-name: 'derived from dpmdp-1-2-0-string-p-445/stringValue'
       function-description: 'Calculates Busy Hour performance indicators from status info'
       parameter-list:
       sub-function-list:
@@ -1292,6 +1330,7 @@ profile-instances:
     configuration:
       string-value: 'equipment-augment-1-0:control-construct-pac;equipment;logical-termination-point;batch-timestamp'
 
+  # subfunction name for p2FormattingOutputOnf
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-553'
     capability:
