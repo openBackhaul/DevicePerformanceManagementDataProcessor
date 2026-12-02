@@ -22,7 +22,7 @@ participant "p2Stream\nPmData" as p2StreamPm #LightCyan
 participant "p1LoadParameters\n" as p1LoadParams
 participant "p2Resolve\nEsAddress" as p2ResolveAddress #LightBlue
 participant "p1InitKafka\n" as p1InitKafka #LightCyan
-participant "p1Update\nMwdiReplica" as p1UpdateMwdiRep
+participant "p1List\nUpdatedCcs" as p1ListUpdatedCcs
 
 participant "p3Process\nDevice" as p3ProcessPm #LightBlue
 
@@ -121,13 +121,13 @@ activate p2StreamPm
   loop endless
 
     ' Update MWDI replica
-    p2StreamPm -> p1UpdateMwdiRep
-    activate p1UpdateMwdiRep
-      note over p1UpdateMwdiRep
-        Replicates updated CCs
+    p2StreamPm -> p1ListUpdatedCcs
+    activate p1ListUpdatedCcs
+      note over p1ListUpdatedCcs
+        Lists CCs updated in MWDI
       end note
-    p2StreamPm <-- p1UpdateMwdiRep
-    deactivate p1UpdateMwdiRep
+    p2StreamPm <-- p1ListUpdatedCcs
+    deactivate p1ListUpdatedCcs
 
     group partially parallel execution of all updatedMountNames
 
