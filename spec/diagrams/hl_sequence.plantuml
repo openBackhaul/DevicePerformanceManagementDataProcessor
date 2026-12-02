@@ -60,6 +60,14 @@ participant "p1MaintainDs\n" as p1MaintainDs
 participant "p1ReadData\nStoreDeviceData" as p1ReadDevice
 participant "p1Document\nFunction" as p1Doc
 
+note over aiSlices #LightGrey
+  Legend:
+  LightBlue: new pX version
+  LightCyan: same pX version, new 1.1.0
+  LightCoral: new function
+  LightLink: already existing, but not assigned before
+end note
+
 
 note right embed
   Automatically starts
