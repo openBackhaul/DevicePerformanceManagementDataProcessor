@@ -32,8 +32,8 @@ These changes e.g. include:
 - Introduced the functions p1ReduceData and p1ExtractData to replace p1FieldsFilter. Both functions use a fields filter to narrow down data but address different use cases.
 - added configuration parameters for Kafka handling
 - changed wrong Ethernet counter types in resultCc and APT output format
-- type change from string to integer for several Ethernet counters (#418)
-- subfunction names and calls have been parametrized for the following functions (see #419): p3ProcesssDevice, p3LoadRawCc, p3CreateResultCc, p2IterateAiPmSlices, p2IterateEcPmSlices, p2FormattingOutputOnf
+- type change from string to integer for several Ethernet counters ([#418](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/issues/418))
+- subfunction names and calls have been parametrized for the following functions (see [#419](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/issues/419)): `p3ProcesssDevice`, `p3LoadRawCc`, `p3CreateResultCc`, `p2IterateAiPmSlices`, `p2IterateEcPmSlices`, `p2FormattingOutputOnf`
   - subfunction names are parameters of a function
   - the subfunction list still lists the subfunctions, but in related function profileInstances the function name is derived from the parameterList values of parent function
 
