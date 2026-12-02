@@ -481,36 +481,56 @@ profile-instances:
     capability:
       string-name: 'loadOffsetsAndStatusFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1LoadOffsetsAndStatusData'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-152'
     capability:
       string-name: 'loadRawCcFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p3LoadRawCc'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-153'
     capability:
       string-name: 'createResultCcFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p3CreateResultCc'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-154'
     capability:
       string-name: 'formatOutputAptFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p2FormattingOutputApt'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-155'
     capability:
       string-name: 'formatOutputOnfFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p2FormattingOutputOnf'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-156'
     capability:
       string-name: 'transmitKafkaFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1TransmittingKafka'
+
+  - profile-name: 'StringProfile'
+    uuid: 'dpmdp-1-2-0-string-p-156'
+    capability:
+      string-name: 'storingFunction'
+      purpose: 'subfunction name'
+    configuration:
+      string-value: 'p2Storing'
 
   # p1LoadOffsetsAndStatusData
   - profile-name: 'FunctionProfile'
@@ -550,18 +570,24 @@ profile-instances:
     capability:
       string-name: 'reduceDataFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1ReduceData'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-182'
     capability:
       string-name: 'discardIrrelevantPmRecordsFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p2DiscardIrrelevantPmRecords'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-183'
     capability:
       string-name: 'calcInterfacePmDataQualityFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1CalculateInterfacePmDataQuality'
 
   # p1ReduceData
   - profile-name: 'FunctionProfile'
@@ -637,24 +663,32 @@ profile-instances:
     capability:
       string-name: 'prepareTxModesFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p2PrepareTxModes'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-272'
     capability:
       string-name: 'iterateAiPmSlicesFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p2IterateAiPmSlices'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-273'
     capability:
       string-name: 'iterateEcPmSlicesFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p2IterateEcPmSlices'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-274'
     capability:
       string-name: 'removeOutOfRangeTempFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1RemoveOutOfRangeTemperature'
 
   # p2PrepareTxModes
   - profile-name: 'FunctionProfile'
@@ -710,7 +744,7 @@ profile-instances:
       string-value: 'p1CalculateIntervalCapacity'
 
   - profile-name: 'StringProfile'
-    uuid: 'dpmdp-1-2-0-string-p-351'
+    uuid: 'dpmdp-1-2-0-string-p-352'
     capability:
       string-name: 'removeOutOfRangeLevelsFunction'
       purpose: 'subfunction name'
@@ -718,7 +752,7 @@ profile-instances:
       string-value: 'p1RemoveOutOfRangeLevelValues'
 
   - profile-name: 'StringProfile'
-    uuid: 'dpmdp-1-2-0-string-p-351'
+    uuid: 'dpmdp-1-2-0-string-p-353'
     capability:
       string-name: 'removeDefaultValueFunction'
       purpose: 'subfunction name'
@@ -1045,30 +1079,40 @@ profile-instances:
     capability:
       string-name: 'removeDefaultValueFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1RemoveDefaultValues'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-442'
     capability:
       string-name: 'calculateEthKpiFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1CalculateEthernetKpis'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-443'
     capability:
       string-name: 'calculateUtilizationFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p2CalculateUtilization'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-444'
     capability:
       string-name: 'categorizeDateVolumeFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1CategorizeDataVolume'
 
   - profile-name: 'StringProfile'
     uuid: 'dpmdp-1-2-0-string-p-445'
     capability:
       string-name: 'calculateBhFunction'
       purpose: 'subfunction name'
+    configuration:
+      string-value: 'p1CalculateBusyHourPerformanceIndicators'
 
   # p1CalculateEthernetKpis
   - profile-name: 'FunctionProfile'

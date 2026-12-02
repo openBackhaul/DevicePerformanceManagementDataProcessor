@@ -314,6 +314,9 @@
             "string-profile-capability": {
               "string-name": "loadOffsetsAndStatusFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p1LoadOffsetsAndStatusData"
             }
           }
         },
@@ -324,6 +327,9 @@
             "string-profile-capability": {
               "string-name": "loadRawCcFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p3LoadRawCc"
             }
           }
         },
@@ -334,6 +340,9 @@
             "string-profile-capability": {
               "string-name": "createResultCcFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p3CreateResultCc"
             }
           }
         },
@@ -344,6 +353,9 @@
             "string-profile-capability": {
               "string-name": "formatOutputAptFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p2FormattingOutputApt"
             }
           }
         },
@@ -354,6 +366,9 @@
             "string-profile-capability": {
               "string-name": "formatOutputOnfFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p2FormattingOutputOnf"
             }
           }
         },
@@ -364,6 +379,9 @@
             "string-profile-capability": {
               "string-name": "transmitKafkaFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p1TransmittingKafka"
             }
           }
         },
@@ -374,6 +392,9 @@
             "string-profile-capability": {
               "string-name": "storingFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p2Storing"
             }
           }
         },
@@ -966,6 +987,9 @@
             "string-profile-capability": {
               "string-name": "reduceDataFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p1ReduceData"
             }
           }
         },
@@ -976,6 +1000,9 @@
             "string-profile-capability": {
               "string-name": "discardIrrelevantPmRecordsFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p2DiscardIrrelevantPmRecords"
             }
           }
         },
@@ -986,6 +1013,9 @@
             "string-profile-capability": {
               "string-name": "calcInterfacePmDataQualityFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p2CalculateInterfacePmDataQuality"
             }
           }
         },
@@ -1096,6 +1126,9 @@
             "string-profile-capability": {
               "string-name": "prepareTxModesFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p2PrepareTxModes"
             }
           }
         },
@@ -1106,6 +1139,9 @@
             "string-profile-capability": {
               "string-name": "iterateAiPmSlicesFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p2IterateAiPmSlices"
             }
           }
         },
@@ -1116,6 +1152,9 @@
             "string-profile-capability": {
               "string-name": "iterateEcPmSlicesFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p2IterateEcPmSlices"
             }
           }
         },
@@ -1126,6 +1165,9 @@
             "string-profile-capability": {
               "string-name": "removeOutOfRangeTempFunction",
               "purpose": "subfunction name"
+            },
+            "string-profile-configuration": {
+              "string-value": "p1RemoveOutOfRangeTemperature"
             }
           }
         },
@@ -1194,7 +1236,7 @@
           }
         },
         {
-          "uuid": "dpmdp-1-2-0-string-p-553",
+          "uuid": "dpmdp-1-2-0-string-p-551",
           "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
           "string-profile-1-0:string-profile-pac": {
             "string-profile-capability": {
@@ -1207,7 +1249,7 @@
           }
         },
         {
-          "uuid": "dpmdp-1-2-0-string-p-553",
+          "uuid": "dpmdp-1-2-0-string-p-552",
           "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
           "string-profile-1-0:string-profile-pac": {
             "string-profile-capability": {
@@ -1755,53 +1797,58 @@
           }
         },
         {
+          "profile-name": "StringProfile",
           "uuid": "dpmdp-1-2-0-string-p-441",
-          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
-          "string-profile-1-0:string-profile-pac": {
-            "string-profile-capability": {
-              "string-name": "removeDefaultValueFunction",
-              "purpose": "subfunction name"
-            }
+          "capability": {
+            "string-name": "removeDefaultValueFunction",
+            "purpose": "subfunction name"
+          },
+          "configuration": {
+            "string-value": "p1RemoveDefaultValues"
           }
         },
         {
+          "profile-name": "StringProfile",
           "uuid": "dpmdp-1-2-0-string-p-442",
-          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
-          "string-profile-1-0:string-profile-pac": {
-            "string-profile-capability": {
-              "string-name": "calculateEthKpiFunction",
-              "purpose": "subfunction name"
-            }
+          "capability": {
+            "string-name": "calculateEthKpiFunction",
+            "purpose": "subfunction name"
+          },
+          "configuration": {
+            "string-value": "p1CalculateEthernetKpis"
           }
         },
         {
+          "profile-name": "StringProfile",
           "uuid": "dpmdp-1-2-0-string-p-443",
-          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
-          "string-profile-1-0:string-profile-pac": {
-            "string-profile-capability": {
-              "string-name": "calculateUtilizationFunction",
-              "purpose": "subfunction name"
-            }
+          "capability": {
+            "string-name": "calculateUtilizationFunction",
+            "purpose": "subfunction name"
+          },
+          "configuration": {
+            "string-value": "p2CalculateUtilization"
           }
         },
         {
+          "profile-name": "StringProfile",
           "uuid": "dpmdp-1-2-0-string-p-444",
-          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
-          "string-profile-1-0:string-profile-pac": {
-            "string-profile-capability": {
-              "string-name": "categorizeDateVolumeFunction",
-              "purpose": "subfunction name"
-            }
+          "capability": {
+            "string-name": "categorizeDateVolumeFunction",
+            "purpose": "subfunction name"
+          },
+          "configuration": {
+            "string-value": "p1CategorizeDataVolume"
           }
         },
         {
+          "profile-name": "StringProfile",
           "uuid": "dpmdp-1-2-0-string-p-445",
-          "profile-name": "string-profile-1-0:PROFILE_NAME_TYPE_STRING_PROFILE",
-          "string-profile-1-0:string-profile-pac": {
-            "string-profile-capability": {
-              "string-name": "calculateBhFunction",
-              "purpose": "subfunction name"
-            }
+          "capability": {
+            "string-name": "calculateBhFunction",
+            "purpose": "subfunction name"
+          },
+          "configuration": {
+            "string-value": "p1CalculateBusyHourPerformanceIndicators"
           }
         },
         {
