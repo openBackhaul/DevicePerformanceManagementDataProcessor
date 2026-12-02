@@ -22,6 +22,23 @@ Internal data structure of prepared performance data follows ONF information mod
 
 ## Latest Update
 
+### v.1.2.0
+
+This release adds changes for bugs, findings and still outstanding topics observed during implementation and testing of v1.0.0 and v1.1.0.  
+
+These changes e.g. include:
+
+- redesigned the input interface to eliminate the MWDI ES replica. Updated ControlConstructs are now identified via MWDI MetadataTable information and then retrieved directly from the MWDI ES index.
+- Introduced the functions p1ReduceData and p1ExtractData to replace p1FieldsFilter. Both functions use a fields filter to narrow down data but address different use cases.
+- added configuration parameters for Kafka handling
+- changed wrong Ethernet counter types in resultCc and APT output format
+- type change from string to integer for several Ethernet counters ([#418](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/issues/418))
+- subfunction names and calls have been parametrized for the following functions (see [#419](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/issues/419)): `p3ProcesssDevice`, `p3LoadRawCc`, `p3CreateResultCc`, `p2IterateAiPmSlices`, `p2IterateEcPmSlices`, `p2FormattingOutputOnf`
+  - subfunction names are parameters of a function
+  - the subfunction list still lists the subfunctions, but in related function profileInstances the function name is derived from the parameterList values of parent function
+
+Details on changes are found in [DPMDP v1.2.0_spec](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/milestone/8).  
+
 ### v1.1.0
 
 This release adds new functionality and changes inner workings of DPMDP.  
@@ -74,4 +91,4 @@ In case of failure, data will be missing in the long term monitoring of the micr
 
 ## Comments
 
-This application is part of the ComarchOSS replacement project.  
+This application is part of the ComarchOSS replacement project, respectively its [_PerformanceManagement](https://github.com/openBackhaul/_PerformanceManagement) module.  

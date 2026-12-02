@@ -1,0 +1,100 @@
+@startuml p2IterateEcPmSlices
+skinparam responseMessageBelowArrow true
+
+title
+  p2IterateEcPmSlices
+end title
+
+participant "p2CreateResultCc\n" as cur
+
+participant "p2IterateEcPmSlices\n" as iterateSlices
+participant "<i>removeDefaultValueFunction</i>\n(e.g. p1Remove\nDefaultValues)" as p1RemDefault
+participant "<i>calculateEthKpiFunction</i>\n(e.g. p1Calculate\nEthernetKpis)" as intCC
+participant "<i>calculateUtilizationFunction</i>\n(e.g. p2Calculate\nUtilization)" as p2CalcUtil
+participant "<i>categorizeDateVolumeFunction</i>\n(e.g. p1CategorizeDataVolume)\n" as p1CatDataVo
+participant "<i>calculateBhFunction</i>\n(e.g. p1CalculateBusyHour\nPerformanceIndicators)" as p1CalcBH
+
+cur -> iterateSlices : { parameters,\n[historicalPerformanceDataList],\n{aggregationGroup},\n{resultCc},\n{interfaceStatus},\nuuidOfEthernetContainer }
+activate iterateSlices
+
+  loop FOR [historicalPerformanceDataList]   (15min slices to be processed first)
+
+    ' remove default values
+    iterateSlices -> p1RemDefault : { {/parameters/sub-function=removeDefaultValueFunction},\n{performance-data} }
+    activate p1RemDefault
+      note over p1RemDefault
+        Deletes default values
+      end note
+    iterateSlices <-- p1RemDefault: { {performance-data} } \nor error
+    deactivate p1RemDefault
+
+    ' add Ethernet KPIs
+    iterateSlices -> intCC : { {performance-data} }
+    activate intCC
+      note over intCC
+        Adds Ethernet KPIs
+      end note
+    iterateSlices <-- intCC: { {performance-data} } \nor error
+    deactivate intCC
+
+    note left iterateSlices #Orange
+      Please note:
+      {performance-data} and
+      {historical-performance-data}
+      pass two slightly different
+      sub-objects of
+      [historical-performance-data-list].
+    end note
+
+    ' calculate utilization
+    iterateSlices -> p2CalcUtil : { {historical-performance-data},\n{aggregation-group},\n{result-cc},\nuuidOfEthernetContainer }
+    activate p2CalcUtil
+      note over p2CalcUtil
+        Adds utilization
+      end note
+    iterateSlices <-- p2CalcUtil: { {historical-performance-data} } \nor error
+    deactivate p2CalcUtil
+
+    note over iterateSlices
+      IF granularityPeriod == 15-MIN
+    end note
+
+    note right iterateSlices
+      THEN
+    end note
+
+    ' categorize PM data for BH
+    iterateSlices -> p1CatDataVo : { {historical-performance-data},\n{interfaceStatus} }
+    activate p1CatDataVo
+      note over p1CatDataVo
+        Categorizes PM data
+        by day and hour
+      end note
+    iterateSlices <-- p1CatDataVo: { {interfaceStatus} } \nor error
+    deactivate p1CatDataVo
+
+    note over iterateSlices
+      IF granularityPeriod == 24-HOURS
+    end note
+
+    note right iterateSlices
+      THEN
+    end note
+
+    ' calculate BH
+    iterateSlices -> p1CalcBH : { {historical-performance-data},\n{interfaceStatus} }
+    activate p1CalcBH
+      note over p1CalcBH
+        Adds BusyHourKPIs
+      end note
+    iterateSlices <-- p1CalcBH: { {historical-performance-data} } \nor error
+    deactivate p1CalcBH
+
+  end loop
+
+cur <-- iterateSlices : { [historicalPerformanceDataList],\n{interfaceStatus} }
+deactivate iterateSlices
+
+deactivate cur
+
+@enduml
