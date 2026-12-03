@@ -23,6 +23,21 @@ describe("bounded performance timing evidence", () => {
   });
   afterEach(() => { metrics.configure({ enabled: false }); jest.useRealTimers(); });
 
+  test.each([true, false])('tracks PMDATAQUALITY in compact/detailed timing mode (%s)', async compact => {
+    metrics.configure({ streamsEnabled: !compact, compactStreamsEnabled: compact });
+    const timing = metrics.begin({ id: '1-0', message: { mountName: 'quality-device' } });
+    const extra = { targetConsumer: 'PMDATAQUALITY', payloadBytes: 1200, sendToAckMs: '10', outcome: 'SUCCESS' };
+    metrics.record('kafka', timing, extra);
+    metrics.recordCompleted('kafka', timing, extra);
+    await metrics.flush();
+    const entries = queue.recordPerformanceTimings.mock.calls[0][0];
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatchObject({ stage: 'kafka', fields: {
+      mountName: 'quality-device', targetConsumer: 'PMDATAQUALITY'
+    } });
+    expect(metrics.render()).toContain('target="PMDATAQUALITY"');
+  });
+
   test("compact completed streams contain only client fields and exclude queue age", async () => {
     metrics.configure({ compactStreamsEnabled: true });
     const timing = metrics.begin({ id: "1-0", message: { mountName: "cc" } }, 100);

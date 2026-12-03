@@ -107,7 +107,7 @@ function observe(stage, outcome, target, field, milliseconds) {
 }
 
 function record(stage, timing, extra = {}) {
-  const target = ["APT", "MYCOM", "NETEXPLORER"].includes(extra.targetConsumer) ? extra.targetConsumer : "UNKNOWN";
+  const target = ["APT", "MYCOM", "NETEXPLORER", "PMDATAQUALITY"].includes(extra.targetConsumer) ? extra.targetConsumer : "UNKNOWN";
   const record = {
     ...timing.fields,
     processingMs: Math.max(0, performance.now() - timing.clock).toFixed(3),
