@@ -212,14 +212,29 @@ async function run(request = {}) {
     const resultData = validateResultCcResponse(resultCcResponse);
     const outputFormats = await createOutputFormats(input, resultData.resultCc);
 
+    const outputs = [...(request.outputMessages || createKafkaMessages(
+      outputFormats,
+      input.mountName,
+      request.kafkaConsumerTypes
+    ))];
+    const qualityConsumers = new Set(["PMDATAQUALITY", "DATAQUALITY", "DATAQUALITYPROVIDER"]);
+    if (getActiveKafkaConsumers(request.kafkaConsumerTypes).some(name => qualityConsumers.has(name))) {
+      outputs.push({
+        targetConsumer: "PMDATAQUALITY",
+        messageType: "PM_DATA_QUALITY",
+        mountName: input.mountName,
+        payloadVersion: "1.1",
+        payload: {
+          "pm-data-quality": { device: [rawData.pmDataQuality] }
+        }
+      });
+    }
+
+    // Queue quality with the performance outputs before advancing stored offsets.
     await queueKafkaOutbound.run({
       dataStoreEsClient: input.dataStoreEsClient,
       logger: request.logger,
-      outputs: request.outputMessages || createKafkaMessages(
-        outputFormats,
-        input.mountName,
-        request.kafkaConsumerTypes
-      )
+      outputs
     });
 
     await p2Storing.run({
