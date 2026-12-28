@@ -1,19 +1,8 @@
-FROM node:16
-
-# Create app directory
-WORKDIR /home/openbackhaul/deviceperformancemanagementdataprocessor
-
-# Install and app dependencies
-# A wildcard is used to ensure both package.json AND package-lock.json are copied
+FROM node:22-bookworm
+WORKDIR /app
 COPY package*.json ./
-
-#RUN npm install
-RUN npm ci --only=production
-
-# Bundle app source
-COPY . .
-
-EXPOSE 4024
-
-#Command to start the application
-CMD [ "node", "index.js" ]
+RUN npm ci --omit=dev
+COPY index.js consumer.js ./
+COPY database/*.json ./database/
+USER node
+CMD ["node", "index.js"]
