@@ -40,7 +40,7 @@ async function ensureIndex(client, indexName, mappingBody, logger) {
 }
 
 async function ensureIndicesAndMappings(esClients, logger) {
-  const replicaClient = await onfAdapter.getEsClient(
+  const replicaClient = esClients.mwdiReplicaEsClient && await onfAdapter.getEsClient(
     false,
     esClients.mwdiReplicaEsClient.uuid,
     esClients.mwdiReplicaEsClient,
@@ -61,29 +61,31 @@ async function ensureIndicesAndMappings(esClients, logger) {
     logger
   );
 
-  await ensureIndex(
-    replicaClient,
-    esClients.mwdiReplicaEsClient["index-alias"],
-    {
-      mappings: {
-        properties: {
-          "core-model-1-4:control-construct": { type: "flattened" },
-          "last-complete-control-construct-update-time": { type: "date" },
-          "operation-name": { type: "text" },
-          originator: { type: "text" },
-          "release-number": { type: "text" },
-          "response-code": { type: "integer" },
-          "stringified-body": { type: "text" },
-          "stringified-response": { type: "text" },
-          timestamp: { type: "date"},
-          "trace-indicator": { type: "text" },
-          user : { type: "text"},
-          "x-correlator": { type: "keyword"}
+  if (replicaClient) {
+    await ensureIndex(
+      replicaClient,
+      esClients.mwdiReplicaEsClient["index-alias"],
+      {
+        mappings: {
+          properties: {
+            "core-model-1-4:control-construct": { type: "flattened" },
+            "last-complete-control-construct-update-time": { type: "date" },
+            "operation-name": { type: "text" },
+            originator: { type: "text" },
+            "release-number": { type: "text" },
+            "response-code": { type: "integer" },
+            "stringified-body": { type: "text" },
+            "stringified-response": { type: "text" },
+            timestamp: { type: "date"},
+            "trace-indicator": { type: "text" },
+            user : { type: "text"},
+            "x-correlator": { type: "keyword"}
+          }
         }
-      }
-    },
-    logger
-  );
+      },
+      logger
+    );
+  }
 
   await ensureIndex(
     loggingClient,

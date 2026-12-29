@@ -86,6 +86,10 @@ async function run(request) {
       parameters = loadFunctionParameters(configFile, functionName);
     } catch (error) {
       const message = String((error && error.message) || "");
+      if (error?.code === "INVALID_PROFILE") {
+        logger.error("Invalid function profile: " + message);
+        throw new Error(ERRORS.ERR_INVALID_SCHEMA);
+      }
       if (message.includes("Function profile not found")) {
         logger.error(`Function profile not found for functionName: ${functionName}, error: ${message}`);
         throw new Error(ERRORS.ERR_FUNCTION_NOT_FOUND);
