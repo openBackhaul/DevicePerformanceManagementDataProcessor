@@ -6,7 +6,7 @@ jest.mock('../genericFunctions/p1DocumentFunction/P1DocumentFunction', () =>
     jest.fn()
 );
 
-jest.mock('../genericFunctions/p1ResolveEsAddress/P1ResolveEsAddress', () => ({
+jest.mock('../genericFunctions/p2ResolveEsAddress', () => ({
     run: jest.fn()
 }));
 
@@ -29,7 +29,7 @@ jest.mock('./LoggingService.js', () => ({
 
 const p1LoadParameters = require('../genericFunctions/p1LoadParameters/P1LoadParameters');
 const p1DocumentFunction = require('../genericFunctions/p1DocumentFunction/P1DocumentFunction');
-const p1ResolveEsAddress = require('../genericFunctions/p1ResolveEsAddress/P1ResolveEsAddress');
+const p2ResolveEsAddress = require('../genericFunctions/p2ResolveEsAddress');
 const p1ReadDataStoreDeviceData = require('../genericFunctions/p1ReadDataStoreDeviceData/P1ReadDataStoreDeviceData');
 const { getParamFromFunction, findFunctionNode } = require('../utils/functionTree');
 
@@ -248,7 +248,7 @@ describe('provideDeviceDataStoreDump', () => {
         parameter: [],
         'sub-function': [
             {
-                'function-name': 'p1ResolveEsAddress',
+                'function-name': 'p2ResolveEsAddress',
                 'is-active': true,
                 parameter: [
                     {
@@ -285,7 +285,7 @@ describe('provideDeviceDataStoreDump', () => {
             configFile: { 'core-model-1-4:control-construct': true }
         });
         findFunctionNode.mockReturnValue(mockParameters['sub-function'][0]);
-        p1ResolveEsAddress.run.mockResolvedValue({ esAddress: mockEsAddress });
+        p2ResolveEsAddress.run.mockResolvedValue({ esAddress: mockEsAddress });
         p1ReadDataStoreDeviceData.mockResolvedValue({
             'device-pm-data': mockDevicePmData
         });
@@ -304,9 +304,9 @@ describe('provideDeviceDataStoreDump', () => {
         });
         expect(findFunctionNode).toHaveBeenCalledWith(
             mockParameters,
-            'p1ResolveEsAddress'
+            'p2ResolveEsAddress'
         );
-        expect(p1ResolveEsAddress.run).toHaveBeenCalledWith({
+        expect(p2ResolveEsAddress.run).toHaveBeenCalledWith({
             parameters: mockParameters['sub-function'][0],
             configFile: { 'core-model-1-4:control-construct': true },
             esName: 'dataStoreEsClient'
@@ -409,7 +409,7 @@ describe('provideDeviceDataStoreDump', () => {
             configFile: { 'core-model-1-4:control-construct': true }
         });
         findFunctionNode.mockReturnValue(mockParameters['sub-function'][0]);
-        p1ResolveEsAddress.run.mockResolvedValue({ esAddress: mockEsAddress });
+        p2ResolveEsAddress.run.mockResolvedValue({ esAddress: mockEsAddress });
         p1ReadDataStoreDeviceData.mockResolvedValue('mountName not found in DataStore');
 
         await expect(
@@ -433,7 +433,7 @@ describe('provideDeviceDataStoreDump', () => {
             configFile: { 'core-model-1-4:control-construct': true }
         });
         findFunctionNode.mockReturnValue(mockParameters['sub-function'][0]);
-        p1ResolveEsAddress.run.mockResolvedValue({ esAddress: mockEsAddress });
+        p2ResolveEsAddress.run.mockResolvedValue({ esAddress: mockEsAddress });
         p1ReadDataStoreDeviceData.mockResolvedValue('dataStoreUrl invalid');
 
         await expect(
@@ -457,7 +457,7 @@ describe('provideDeviceDataStoreDump', () => {
             configFile: { 'core-model-1-4:control-construct': true }
         });
         findFunctionNode.mockReturnValue(mockParameters['sub-function'][0]);
-        p1ResolveEsAddress.run.mockResolvedValue({ esAddress: mockEsAddress });
+        p2ResolveEsAddress.run.mockResolvedValue({ esAddress: mockEsAddress });
         p1ReadDataStoreDeviceData.mockResolvedValue('ElasticSearch read error');
 
         await expect(

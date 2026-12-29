@@ -1,10 +1,8 @@
 jest.mock('../../infra/elasticSearch/storageOptimization', () => ({ prepareStorage: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('../../runtime/kafka/kafkaPayloadCleanupWorker', () => ({ start: jest.fn().mockResolvedValue(undefined) }));
 jest.mock("../../utils/config", () => ({ loadRuntimeConfig: jest.fn() }));
-jest.mock("../../utils/functionTree", () => ({
-  findFunctionNode: jest.fn(() => ({})),
-  getParamFromFunction: jest.fn()
-}));
+const { loadFunctionParameters, findFunctionNode } = require("../../utils/functionTree");
+const { acquireLock } = require("../../infra/redis/redisLock");
 jest.mock("../../infra/redis/redisLock", () => ({
   acquireLock: jest.fn().mockRejectedValue(new Error("stop cleanup loop")),
   renewLock: jest.fn(),
@@ -24,7 +22,6 @@ jest.mock("../../core/replicaStateStore.js", () => ({
   loadLastReplicaTime: jest.fn().mockResolvedValue("2026-09-01T00:00:00Z")
 }));
 jest.mock("../../genericFunctions/p1LoadParameters/P1LoadParameters", () => ({ run: jest.fn() }));
-jest.mock("../../genericFunctions/p1ResolveEsAddress/P1ResolveEsAddress", () => ({ run: jest.fn() }));
 jest.mock("../../genericFunctions/p1InitKafka/P1InitKafka", () => ({ run: jest.fn() }));
 jest.mock("../p1StreamPmData/p1MaintainDs/P1MaintainDs", () => ({ run: jest.fn() }));
 jest.mock("./p2ProcessDevice/P2ProcessDevice", () => ({ run: jest.fn() }));
@@ -46,7 +43,6 @@ jest.mock("../../service/LoggingService.js", () => ({
 
 const { loadRuntimeConfig } = require("../../utils/config");
 const p1LoadParameters = require("../../genericFunctions/p1LoadParameters/P1LoadParameters");
-const p1ResolveEsAddress = require("../../genericFunctions/p1ResolveEsAddress/P1ResolveEsAddress");
 const p1InitKafka = require("../../genericFunctions/p1InitKafka/P1InitKafka");
 const { startMonitoringServer } = require("../../core/monitoringServer");
 const { startReplicaLeaderLoop } = require("../../runtime/replica/replicaLeaderLoop");
@@ -55,6 +51,8 @@ const { startKafkaOutboundWorkerPool } = require("../../runtime/kafka/kafkaOutbo
 const { run, _internal } = require("./P2StreamPmData");
 
 describe("P2StreamPmData common runtime integration", () => {
+  let parameters;
+  const configFile = require("../../../spec/DevicePerformanceManagementDataProcessor+config.json");
   beforeEach(() => {
     jest.clearAllMocks();
     _internal.resetInitializationForTest();
@@ -68,11 +66,68 @@ describe("P2StreamPmData common runtime integration", () => {
         kafkaConsumerTypes: "APT,MYCOM,NETEXPLORER"
       }
     });
-    p1LoadParameters.run.mockResolvedValue({ parameters: {}, configFile: {} });
-    p1ResolveEsAddress.run.mockImplementation(async ({ esName }) => ({
-      esAddress: { uuid: esName }
-    }));
+    parameters = loadFunctionParameters(configFile, "p2StreamPmData");
+    p1LoadParameters.run.mockResolvedValue({ parameters, configFile });
     p1InitKafka.run.mockResolvedValue({ kafkaConnectionList: [{ topicName: "topic-a" }] });
+  });
+
+  test("inactive stream starts no services and can be activated on a later embed", async () => {
+    parameters["is-active"] = false;
+    await expect(run()).resolves.toBeUndefined();
+    expect(startMonitoringServer).not.toHaveBeenCalled();
+    expect(p1InitKafka.run).not.toHaveBeenCalled();
+    expect(startProcessingWorkerPoolRedis).not.toHaveBeenCalled();
+    parameters["is-active"] = true;
+    await run();
+    expect(startProcessingWorkerPoolRedis).toHaveBeenCalledTimes(1);
+  });
+
+  test.each(["p1LoadParameters", "p2ResolveEsAddress", "p1InitKafka", "p1ListUpdatedCcs",
+    "p3ProcessDevice", "p1TransmittingKafka"])("blocks startup when %s is disabled", async name => {
+    findFunctionNode(parameters, name)["is-active"] = false;
+    await expect(run()).rejects.toThrow("Parameters missing or invalid");
+    expect(startMonitoringServer).not.toHaveBeenCalled();
+    expect(p1InitKafka.run).not.toHaveBeenCalled();
+    expect(startProcessingWorkerPoolRedis).not.toHaveBeenCalled();
+  });
+
+  test("the supplied inactive maintenance profile never acquires the cleanup lock", async () => {
+    await run();
+    expect(acquireLock).not.toHaveBeenCalled();
+    expect(startProcessingWorkerPoolRedis).toHaveBeenCalledTimes(1);
+  });
+
+  test("active maintenance schedules its loop", async () => {
+    findFunctionNode(parameters, "p1MaintainDs")["is-active"] = true;
+    await run();
+    expect(acquireLock).toHaveBeenCalledTimes(1);
+  });
+
+  test("rejects a missing Elasticsearch resolver profile before starting workers", async () => {
+    parameters["sub-function"] = parameters["sub-function"].filter(
+      node => node["function-name"] !== "p2ResolveEsAddress"
+    );
+    await expect(run()).rejects.toThrow("Parameters missing or invalid");
+    expect(startReplicaLeaderLoop).not.toHaveBeenCalled();
+  });
+
+  test.each([false, true])("uses v1.2 addresses with replica configured = %s", async hasReplica => {
+    const clients = { mwdiEsClient: "007", loggingEsClient: "020", dataStoreEsClient: "021" };
+    if (hasReplica) clients.mwdiReplicaEsClient = "018";
+    const parameter = Object.entries(clients).map(([name, suffix]) => ({
+      "parameter-name": name,
+      value: "dpmdp-1-2-0-es-c-es-1-0-0-" + suffix
+    }));
+    findFunctionNode(parameters, "p2ResolveEsAddress").parameter = parameter;
+    await run();
+    const context = startReplicaLeaderLoop.mock.calls[0][0];
+    expect(context.mwdiEsClient).toMatchObject({
+      uuid: parameter[0].value, url: "http://127.0.0.1:3015"
+    });
+    expect(context.mwdiReplicaEsClient).toBeUndefined();
+    expect(context.runtimeConfig.service.mwdiReadMode).toBe("direct");
+    expect(require("../../core/replicaStateStore.js").loadLastReplicaTime).not.toHaveBeenCalled();
+    expect(startProcessingWorkerPoolRedis.mock.calls[0][0].mwdiReplicaEsClient).toBe(context.mwdiEsClient);
   });
 
   test("starts once and passes current runtime controls to the worker pools", async () => {
@@ -116,7 +171,7 @@ describe("P2StreamPmData common runtime integration", () => {
     expect(require("../../core/replicaStateStore.js").loadLastReplicaTime)
       .not.toHaveBeenCalled();
     expect(startProcessingWorkerPoolRedis).toHaveBeenCalledWith(expect.objectContaining({
-      mwdiReplicaEsClient: expect.objectContaining({ uuid: "mwdiEsClient" }),
+      mwdiReplicaEsClient: expect.objectContaining({ uuid: "dpmdp-1-2-0-es-c-es-1-0-0-007" }),
       processDevice: require("./p2ProcessDevice/P2ProcessDevice")
     }));
     expect(startReplicaLeaderLoop).toHaveBeenCalledWith(expect.objectContaining({
@@ -136,7 +191,7 @@ describe("P2StreamPmData common runtime integration", () => {
     } });
     await run();
     expect(storage.prepareStorage).toHaveBeenCalledWith(
-      expect.objectContaining({ uuid: 'dataStoreEsClient' }), expect.any(Object), expect.any(Object)
+      expect.objectContaining({ uuid: 'dpmdp-1-2-0-es-c-es-1-0-0-021' }), expect.any(Object), expect.any(Object)
     );
     const options = { cleanupEnabled: enabled, cleanupBatchSize: 25, cleanupMaxBacklog: 200 };
     expect(cleanup.start).toHaveBeenCalledWith(expect.objectContaining(options));

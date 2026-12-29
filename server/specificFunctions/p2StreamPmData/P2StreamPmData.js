@@ -9,11 +9,9 @@ const { registerGracefulShutdown } = require("../../core/gracefulShutdown");
 const { startMonitoringServer } = require("../../core/monitoringServer");
 
 const { ensureIndicesAndMappings } = require("../../infra/elasticSearch/esBootstrap.js");
-const { loadLastReplicaTime } = require("../../core/replicaStateStore.js");
-const { readMode } = require("../../runtime/replica/directMwdiDiscovery");
 
 const p1LoadParameters = require("../../genericFunctions/p1LoadParameters/P1LoadParameters");
-const p1ResolveESAddress = require("../../genericFunctions/p1ResolveEsAddress/P1ResolveEsAddress");
+const p2ResolveEsAddress = require("../../genericFunctions/p2ResolveEsAddress");
 const p1InitKafka = require("../../genericFunctions/p1InitKafka/P1InitKafka");
 
 const p1MaintainDs = require("../p1StreamPmData/p1MaintainDs/P1MaintainDs");
@@ -109,6 +107,33 @@ async function startCleanupLeaderLoop(context) {
  */
 async function initialize() {
  try {
+  // Loading the tree is the bootstrap step. Check activation before any side effects.
+  const loaded = await p1LoadParameters.run({ functionName: "p2StreamPmData" });
+  const stream = loaded.parameters;
+  if (!stream) throw new Error(ERRORS.PARAMETERS_INVALID);
+  if (stream["is-active"] !== true) {
+    logger.info("Skipping inactive p2StreamPmData");
+    return;
+  }
+
+  function requiredChild(parent, name) {
+    const child = parent["sub-function"]?.find(item => item["function-name"] === name);
+    if (child?.["is-active"] !== true) {
+      logger.error({ functionName: name }, "Required function missing or inactive");
+      throw new Error(ERRORS.PARAMETERS_INVALID);
+    }
+    return child;
+  }
+
+  requiredChild(stream, "p1LoadParameters");
+  const esResolverParameters = requiredChild(stream, "p2ResolveEsAddress");
+  const p1InitKafkaParameters = requiredChild(stream, "p1InitKafka");
+  const discoveryParameters = requiredChild(stream, "p1ListUpdatedCcs");
+  const deviceParameters = requiredChild(stream, "p3ProcessDevice");
+  // The outbound worker sends device formats, not the stream-level quality report.
+  const p1TransmittingKafkaParameters = requiredChild(deviceParameters, "p1TransmittingKafka");
+  const p1MaintainDsParameters = findFunctionNode(stream, "p1MaintainDs");
+
   const runtimeConfig = loadRuntimeConfig() || {};
   const redisConfig = runtimeConfig.redis || {};
   const serviceConfig = runtimeConfig.service || {};
@@ -143,52 +168,22 @@ async function initialize() {
     port: ((((runtimeConfig || {}).service || {}).httpPort) || 8040)
   });
 
-  const loaded = await p1LoadParameters.run({
-    functionName: "p2StreamPmData",
-  });
-
-  const p1ResolveEsAddressParameters = findFunctionNode(loaded.parameters, "p1ResolveEsAddress");
-  const p1InitKafkaParameters = findFunctionNode(loaded.parameters, "p1InitKafka");
-  const p1UpdateMwdiReplicaParameters = findFunctionNode(loaded.parameters, "p1UpdateMwdiReplica");
-  const p2ProcessDeviceParameters = findFunctionNode(loaded.parameters, "p2ProcessDevice");
-  const p1TransmittingKafkaParameters = findFunctionNode(loaded.parameters, "p1TransmittingKafka");
-  const p1MaintainDsParameters = findFunctionNode(loaded.parameters, "p1MaintainDs");
-
-  const mwdiEsClient = (
-    await p1ResolveESAddress.run({
-      parameters: p1ResolveEsAddressParameters,
+  async function resolveClient(esName) {
+    const { esAddress } = await p2ResolveEsAddress.run({
+      parameters: esResolverParameters,
       configFile: loaded.configFile,
-      esName: "mwdiEsClient"
-    })
-  ).esAddress;
+      esName
+    });
+    const entry = esResolverParameters.parameter.find(item => item?.["parameter-name"] === esName);
+    return { ...esAddress, uuid: entry.value };
+  }
 
-  const mwdiReplicaEsClient = (
-    await p1ResolveESAddress.run({
-      parameters: p1ResolveEsAddressParameters,
-      configFile: loaded.configFile,
-      esName: "mwdiReplicaEsClient"
-    })
-  ).esAddress;
-
-  const loggingEsClient = (
-    await p1ResolveESAddress.run({
-      parameters: p1ResolveEsAddressParameters,
-      configFile: loaded.configFile,
-      esName: "loggingEsClient"
-    })
-  ).esAddress;
-
-  const dataStoreEsClient = (
-    await p1ResolveESAddress.run({
-      parameters: p1ResolveEsAddressParameters,
-      configFile: loaded.configFile,
-      esName: "dataStoreEsClient"
-    })
-  ).esAddress;
+  const mwdiEsClient = await resolveClient("mwdiEsClient");
+  const loggingEsClient = await resolveClient("loggingEsClient");
+  const dataStoreEsClient = await resolveClient("dataStoreEsClient");
 
   await ensureIndicesAndMappings(
     {
-      mwdiReplicaEsClient,
       loggingEsClient,
       dataStoreEsClient
     },
@@ -206,19 +201,10 @@ async function initialize() {
     throw new Error('Invalid Kafka cleanup limits');
   }
 
-  const mwdiReadMode = readMode(runtimeConfig);
-  const restoredLastReplicaTime = mwdiReadMode === "replica"
-    ? await loadLastReplicaTime(loggingEsClient, logger)
-    : null;
   logger.info(
-    {
-      mwdiReadMode,
-      ccSourceIndex: (mwdiReadMode === "direct" ? mwdiEsClient : mwdiReplicaEsClient)["index-alias"]
-    },
+    { mwdiReadMode: "direct", ccSourceIndex: mwdiEsClient["index-alias"] },
     "Selected MWDI discovery and CC read mode"
   );
-
-  appState.lastReplicaTime = restoredLastReplicaTime;
 
   const kafkaInit = await p1InitKafka.run({
     parameters: p1InitKafkaParameters,
@@ -230,15 +216,16 @@ async function initialize() {
   startReplicaLeaderLoop({
     logger,
     appState,
-    updateParameters: p1UpdateMwdiReplicaParameters,
+    updateParameters: discoveryParameters,
     mwdiEsClient,
-    mwdiReplicaEsClient,
     loggingEsClient,
     maxQueueLengthBeforeReplicaPause: Number(redisConfig.maxQueueLengthBeforeReplicaPause) || 20000,
     replicaPauseMsWhenBacklogged: Number(redisConfig.replicaPauseMsWhenBacklogged) || 30000,
     replicaLockTtlMs: redisConfig.replicaLockTtlMs || 60000,
     replicaMinimumCycleDelayMs: Number(serviceConfig.replicaMinimumCycleDelayMs ?? 3000),
-    runtimeConfig
+    runtimeConfig: {
+      ...runtimeConfig, service: { ...serviceConfig, mwdiReadMode: "direct" }
+    }
   }).catch((error) => logger.error({ error }, `Replica leader loop crashed: ${error.message || error}`));
 
   startProcessingWorkerPoolRedis({
@@ -248,12 +235,12 @@ async function initialize() {
     workerCount: Number(serviceConfig.concurrency ?? 4),
     maxWorkerCount: Number(serviceConfig.maxProcessingConcurrency ?? 16),
     readCount: Number(serviceConfig.processingReadCount ?? 10),
-    processDeviceParameters: p2ProcessDeviceParameters,
+    processDeviceParameters: deviceParameters,
     processDevice: p2ProcessDevice,
     kafkaConsumerTypes: serviceConfig.kafkaConsumerTypes,
     configFile: loaded.configFile,
     // Preserve the p2 request contract while selecting the actual CC source.
-    mwdiReplicaEsClient: mwdiReadMode === "direct" ? mwdiEsClient : mwdiReplicaEsClient,
+    mwdiReplicaEsClient: mwdiEsClient, // Existing worker input name until the device migration.
     dataStoreEsClient,
     storingOptions: {
       saveResultCc: serviceConfig.saveResultCc !== false,
@@ -319,13 +306,15 @@ async function initialize() {
     retryRunImmediately: redisConfig.retryRunImmediately === true,
   }).catch((error) => logger.error({ error }, "Retry worker pool crashed")); 
 
-  startCleanupLeaderLoop({
-    logger,
-    cleanupParameters: p1MaintainDsParameters,
-    dataStoreEsClient,
-    loggingEsClient,
-    cleanupLockTtlMs: redisConfig.cleanupLockTtlMs || 300000
-  }).catch((error) => logger.error({ error }, "Cleanup leader loop crashed"));
+  if (p1MaintainDsParameters?.["is-active"] === true) {
+    startCleanupLeaderLoop({
+      logger,
+      cleanupParameters: p1MaintainDsParameters,
+      dataStoreEsClient,
+      loggingEsClient,
+      cleanupLockTtlMs: redisConfig.cleanupLockTtlMs || 300000
+    }).catch((error) => logger.error({ error }, "Cleanup leader loop crashed"));
+  }
 
   return {
     instanceId,
@@ -360,7 +349,11 @@ function run() {
     return initializationPromise;
   }
 
-  initializationPromise = initialize().catch((error) => {
+  initializationPromise = initialize().then(result => {
+    // An inactive stream did not start. Allow the next embed to reload its profile.
+    if (!result) initializationPromise = null;
+    return result;
+  }).catch((error) => {
     initializationPromise = null;
     throw error;
   });

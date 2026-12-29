@@ -6,7 +6,7 @@ const { loadConfigFile } = require("../utils/config");
 
 var p1LoadParameters = require("../genericFunctions/p1LoadParameters/P1LoadParameters");
 var p1DocumentFunction = require("../genericFunctions/p1DocumentFunction/P1DocumentFunction"); // TODO
-var p1ResolveEsAddress = require("../genericFunctions/p1ResolveEsAddress/P1ResolveEsAddress");
+var p2ResolveEsAddress = require("../genericFunctions/p2ResolveEsAddress");
 var p1ReadDataStoreDeviceData = require("../genericFunctions/p1ReadDataStoreDeviceData/P1ReadDataStoreDeviceData");
 var {
   getParamFromFunction,
@@ -316,26 +316,36 @@ exports.provideDeviceDataStoreDump = async function (
     if (!loaded || !loaded.parameters) {
       throw createError(500, "Failed to load function parameters");
     }
+    if (loaded.parameters["is-active"] !== true) {
+      throw createError(500, "provideDeviceDataStoreDump is inactive");
+    }
+    const loader = findFunctionNode(loaded.parameters, "p1LoadParameters");
+    if (loader?.["is-active"] !== true) {
+      throw createError(500, "Missing or inactive p1LoadParameters configuration");
+    }
     // 3. Resolve the address of the DataStore Elasticsearch client
-    const p1ResolveEsAddressParameters = findFunctionNode(
+    const esResolverParameters = findFunctionNode(
       loaded.parameters,
-      "p1ResolveEsAddress",
+      "p2ResolveEsAddress",
     );
-    if (!p1ResolveEsAddressParameters) {
-      throw createError(500, "Missing p1ResolveEsAddress configuration");
+    if (esResolverParameters?.["is-active"] !== true) {
+      throw createError(500, "Missing or inactive p2ResolveEsAddress configuration");
+    }
+    const reader = findFunctionNode(loaded.parameters, "p1ReadDataStoreDeviceData");
+    if (reader?.["is-active"] !== true) {
+      throw createError(500, "Missing or inactive p1ReadDataStoreDeviceData configuration");
     }
     logger.debug(
-      { p1ResolveEsAddressParameters },
+      { esResolverParameters },
       "Result of findFunctionNode",
     );
-    const { esAddress } = await p1ResolveEsAddress.run({
-      parameters: p1ResolveEsAddressParameters,
+    const { esAddress } = await p2ResolveEsAddress.run({
+      parameters: esResolverParameters,
       configFile: loaded.configFile,
       esName: "dataStoreEsClient",
     });
-    logger.debug({ esAddress }, "Resolved DataStore Elasticsearch address");
     logger.debug(
-      { keys: Object.keys(p1ResolveEsAddressParameters) },
+      { keys: Object.keys(esResolverParameters) },
       "Available ES names",
     );
     // Finds the URL "https://my-es-server:9200"
