@@ -6,8 +6,8 @@ const ERRORS = {
   KAFKA_ADDRESS_COULD_NOT_BE_RESOLVED: 'Kafka address could not be resolved',
   KAFKA_SESSION_INITIALIZATION_FAILED: 'Kafka session initialization failed',
   PRODUCER_CONNECTION_TO_KAFKA_FAILED: 'Producer connection to kafka failed',
-  // CONSUMER_CONNECTION_TO_KAFKA_FAILED: 'Consumer connection to kafka failed',
-  GENERAL_PROCESSING_ERROR: 'General processing error'
+  CONSUMER_CONNECTION_TO_KAFKA_FAILED: 'Consumer connection to kafka failed',
+  GENERAL_PROCESSING_ERROR: 'general processing error'
 };
 
 ERRORS.knownErrors = new Set(Object.values(ERRORS));

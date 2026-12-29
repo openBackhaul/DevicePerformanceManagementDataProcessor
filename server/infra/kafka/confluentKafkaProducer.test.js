@@ -95,28 +95,10 @@ describe("confluentKafkaProducer TLS config", () => {
     expect(global.mockKafkaInstance.config).not.toHaveProperty("enable.ssl.certificate.verification");
   });
 
-  it("uses runtime globals when options do not provide broker or TLS settings", async () => {
-    const logger = { info: jest.fn(), error: jest.fn() };
+  it("does not use legacy runtime globals for missing broker settings", async () => {
     global.KAFKA_BOOTSTRAP_SERVERS = "localhost:9093";
-    global.KAFKA_CLIENT_ID = "dpmdp-local";
-    global.KAFKA_SECURITY_PROTOCOL = "ssl";
-    global.KAFKA_SSL_CA_LOCATION = "C:/cmd/acls/secrets/prod/trust.pem";
-    global.KAFKA_SSL_CERTIFICATE_LOCATION = "C:/cmd/acls/secrets/prod/cert.pem";
-    global.KAFKA_SSL_KEY_LOCATION = "C:/cmd/acls/secrets/prod/key.pem";
-    global.KAFKA_DEBUG = "broker,admin";
-
-    await initProducer({ logger });
-
-    expect(global.mockKafka).toHaveBeenCalledTimes(1);
-    expect(global.mockKafkaInstance.config).toMatchObject({
-      "bootstrap.servers": "localhost:9093",
-      "client.id": "dpmdp-local",
-      "security.protocol": "ssl",
-      "ssl.ca.location": "C:/cmd/acls/secrets/prod/trust.pem",
-      "ssl.certificate.location": "C:/cmd/acls/secrets/prod/cert.pem",
-      "ssl.key.location": "C:/cmd/acls/secrets/prod/key.pem"
-    });
-    expect(global.mockKafkaInstance.config).not.toHaveProperty("debug");
+    await expect(initProducer({})).rejects.toThrow("Kafka broker configuration missing");
+    expect(global.mockKafka).not.toHaveBeenCalled();
   });
 
   it("marks Kafka message-size failures as non-retryable", async () => {

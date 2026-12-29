@@ -13,18 +13,6 @@ const logger = require('./service/LoggingService.js').getLogger();
 const { loadRuntimeConfig } = require("./utils/config");
 const runtimeConfig = loadRuntimeConfig() || {};
 const serviceConfig = runtimeConfig.service || {};
-global.KAFKA_BOOTSTRAP_SERVERS =
-  serviceConfig.kafkaBootstrapServers;
-global.KAFKA_SSL_CA_LOCATION =
-  serviceConfig.kafkaSslCaLocation;
-global.KAFKA_SSL_CERTIFICATE_LOCATION =
-  serviceConfig.kafkaSslCertificateLocation;
-global.KAFKA_SSL_KEY_LOCATION =
-  serviceConfig.kafkaSslKeyLocation;
-global.KAFKA_SECURITY_PROTOCOL =
-  serviceConfig.kafkaSecurityProtocol;
-global.KAFKA_CLIENT_ID =
-  serviceConfig.kafkaClientId;
 global.KAFKA_DEBUG =
   serviceConfig.kafkaDebug;
 var serverPort = 4031;

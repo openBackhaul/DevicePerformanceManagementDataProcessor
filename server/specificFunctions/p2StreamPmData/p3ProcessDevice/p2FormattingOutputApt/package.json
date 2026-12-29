@@ -1,0 +1,17 @@
+{
+  "name": "mw-sdn-p2-formatting-output-apt",
+  "version": "1.0.0",
+  "main": "P2FormattingOutputApt.js",
+  "license": "Unlicense",
+  "files": [
+    "P2FormattingOutputApt.js",
+    "ErrorsEnum.js",
+    "smoke.cjs"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "test": "node smoke.cjs"
+  }
+}

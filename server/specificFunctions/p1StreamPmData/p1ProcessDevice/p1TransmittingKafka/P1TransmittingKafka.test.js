@@ -173,6 +173,22 @@ describe("P1TransmittingKafka", () => {
       );
     });
 
+    test("passes the initialized TLS profile to the producer on send", async () => {
+      const tls = {
+        securityProtocol: "ssl", sslCaLocation: "/tls/ca.pem",
+        sslCertificateLocation: "/tls/cert.pem", sslKeyLocation: "/tls/key.pem"
+      };
+      const request = validRequest();
+      request.kafkaConnectionList = [{
+        type: "provider", parameterName: "aptProvider", topicName: "test.apt",
+        clientId: "test-client", brokerList: ["localhost:9093"], ...tls
+      }];
+      sendBatch.mockResolvedValueOnce({ response: { status: 200 } });
+      await run(request);
+      expect(sendBatch).toHaveBeenCalledWith("test.apt", expect.any(Array), logger,
+        expect.objectContaining({ ...tls, brokers: ["localhost:9093"] }));
+    });
+
     test("sends kafka auth through kafka options when auth is provided", async () => {
       const authRequest = validRequest({
         kafkaConnectionList: [

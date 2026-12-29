@@ -646,7 +646,7 @@
               "string-purpose": "kafkaClientSsl"
             },
             "string-profile-configuration": {
-              "string-value": "<path>/trust.pem"
+              "string-value": "C:/cmd/acls/secrets/prod/trust.pem"
             }
           }
         },
@@ -659,7 +659,7 @@
               "string-purpose": "kafkaClientSsl"
             },
             "string-profile-configuration": {
-              "string-value": "<path>/cert.pem"
+              "string-value": "C:/cmd/acls/secrets/prod/cert.pem"
             }
           }
         },
@@ -672,7 +672,7 @@
               "string-purpose": "kafkaClientSsl"
             },
             "string-profile-configuration": {
-              "string-value": "<path>/key.pem"
+              "string-value": "C:/cmd/acls/secrets/prod/key.pem"
             }
           }
         },
