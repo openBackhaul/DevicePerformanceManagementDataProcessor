@@ -1,6 +1,9 @@
 # DPMDP Kafka delivery test
 
-Run from server with Node 22. The consumer needs Kafka read and group access
+Docker uses Node 16 from the DPMDP image tag with Bookworm build tools for the
+Kafka native module. This is a legacy test configuration. Node 16 is end of life
+and Kafka client 1.9.0 declares Node 18 or newer. For local development,
+run from server with Node 22. The consumer needs Kafka read and group access
 and Elasticsearch 7 permissions to create indices, inspect mappings and write documents.
 
     npm ci
