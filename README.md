@@ -1,94 +1,54 @@
-# DevicePerformanceManagementDataProcessor
+# DPMDP Kafka delivery test
 
-## Location
+Run from server with Node 22. The consumer needs Kafka read and group access
+and Elasticsearch 7 permissions to create indices, inspect mappings and write documents.
 
-The DevicePerformanceManagementDataProcessor belongs to the Network Management Interface.  
+    npm ci
+    npm test
+    npm start
 
-## Description
+Edit server/database/config.json and restart to change subscriptions. Only
+entries with enabled set to true are consumed. The original runtime selected
+Apt, Mycom, Netexplorer and Dataquality. Iveritas is off by default.
 
-It retrieves PM data from MWDI, processes it, formats it, transmits it via Kafka, and facilitates storing it in its own database.  
+Set broker, dedicated group, SSL PEM paths and Elasticsearch URL in
+server/database/runtime.json. Environment overrides are KAFKA_BOOTSTRAP_SERVERS,
+KAFKA_GROUP_ID, KAFKA_SSL_CA_LOCATION, KAFKA_SSL_CERTIFICATE_LOCATION,
+KAFKA_SSL_KEY_LOCATION and ELASTICSEARCH_URL. Supply optional secrets through
+KAFKA_SSL_KEY_PASSWORD and ELASTICSEARCH_API_KEY. As in DPMDP, the client
+omits authentication when elasticsearchApiKey is empty, absent or set to
+"API key not yet defined." Use the environment override for real keys.
+Mount PEM files outside the image and use container paths in Docker.
+Use plaintext only for a local unsecured Kafka broker.
 
-The DPMDP implements a hard coded workflow.  
-The individual processing steps are structured into Functions.  
-Individually de-/activating the calling of Functions is facilitated.  
-Future changes to the processing means adding/removing Functions.  
+Before subscribing to Kafka, the consumer checks Elasticsearch and prepares
+the enabled indices. It waits 10 seconds after each temporary connection or
+service failure and retries until successful. Authentication, permission and
+mapping errors stop startup so you can correct the configuration.
 
-Preparing the performance data is separated from formatting the output.  
-=> Same data can be provided in diverse output formats, if required.  
-Formatting the output is separated from transmitting it.  
-=> Same output format can be transmitted via diverse protocols, if required.  
-Internal data structure of prepared performance data follows ONF information model.  
-=> Further processing and services can be added independently from customer-specific output formats.  
+## Verify delivery
 
-## Latest Update
+Wait for partition assignment before triggering DPMDP. A fresh group starts
+at latest. Existing groups resume committed offsets. For replay use a fresh
+group and set kafkaAutoOffsetReset to earliest. Avoid sharing the group
+with another application since Kafka splits partitions between consumers.
 
-### v.1.2.0
+In Elasticsearch Dev Tools, replace CC_NAME with the URL-encoded mountName.
 
-This release adds changes for bugs, findings and still outstanding topics observed during implementation and testing of v1.0.0 and v1.1.0.  
+    GET dpmdpconsumerapt/_doc/CC_NAME
 
-These changes e.g. include:
+Each index uses dpmdpconsumer followed by the lowercase final segment of the
+topic name. Enabled topics must have distinct suffixes. Compare
+_source.message.messageId and eventTime with the producer output and
+_source.timestamp with the UTC receipt time. Fields are stored without
+indexing. The index stays open for writes and ID lookups. A previous run's
+document can still exist, so check the message ID for each test.
 
-- redesigned the input interface to eliminate the MWDI ES replica. Updated ControlConstructs are now identified via MWDI MetadataTable information and then retrieved directly from the MWDI ES index.
-- Introduced the functions p1ReduceData and p1ExtractData to replace p1FieldsFilter. Both functions use a fields filter to narrow down data but address different use cases.
-- added configuration parameters for Kafka handling
-- changed wrong Ethernet counter types in resultCc and APT output format
-- type change from string to integer for several Ethernet counters ([#418](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/issues/418))
-- subfunction names and calls have been parametrized for the following functions (see [#419](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/issues/419)): `p3ProcesssDevice`, `p3LoadRawCc`, `p3CreateResultCc`, `p2IterateAiPmSlices`, `p2IterateEcPmSlices`, `p2FormattingOutputOnf`
-  - subfunction names are parameters of a function
-  - the subfunction list still lists the subfunctions, but in related function profileInstances the function name is derived from the parameterList values of parent function
+Last successful write wins per CC per topic, including during replay.
+Unscoped DATA_QUALITY_RESULT messages share the reserved ID _unscoped.
+Malformed records and other messages missing mountName are logged with
+partition and offset and skipped. Elasticsearch write failures retry and
+can stall that partition. Disabling a topic preserves its existing data.
 
-Details on changes are found in [DPMDP v1.2.0_spec](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/milestone/8).  
-
-### v1.1.0
-
-This release adds new functionality and changes inner workings of DPMDP.  
-New functionality and changes e.g. include:  
-
-- provisioning of Busy Hour metrics
-- quality of service monitoring
-- new services for
-  - device PM data dumps from DPMDP data store
-  - providing documentation about the PM data processing
-  - advancing the provisioning of PM data of specific devices
-- provisioning of diverse ONF based output formats
-- performance improvements
-- hardening against poison pills coming from false periodEndTimes values
-- improved data storage concept (offsets, status, results)
-
-Details on changes are found in [DPMDP v1.1.0_spec](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/milestone/3).  
-More [detailed background information](./spec/additionalDocumentation/) on some new features (not part of the actual specification).
-
-### v1.0.1
-
-This release contains updates for findings and bugs from v1.0.0 review.  
-Amongst others, it adds the following changes:  
-
-- addressing of PM slices is corrected (requires both periodEndTime and granularity to be considered as access keys)
-- *p1IterateEcPmSlices* is required to first iterate through 15min PM slices, before a potentially available 24h slice is processed
-
-Details on changes are found in [DPMDP v1.0.1_spec](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/milestone/2).  
-
-### v1.0.0 Initial release
-
-The initial realease covers most of the main functionality requested by consumers, like providing 15min and 24h PM data for AirInterfaces and EthernetContainers.  
-Data is gathered from a replicated MWDI cache ElasticSearch instance periodically.  
-Various filtering and processing steps are carried out (e.g. removal of already delivered PM slices, removal attribute with default values from the output, etc.).  
-DPDMP allows for providing output in different formats.  
-Data is provided to consumers via Kafka.  
-
-Related issues are found in [DMPMDP v1.0.0_spec](https://github.com/openBackhaul/DevicePerformanceManagementDataProcessor/milestone/1?closed=1).  
-
-## Relevance
-
-The DPMDP provides input data to APT, Mycom and NetExplorer.  
-In case of failure, data will be missing in the long term monitoring of the microwave network.  
-
-## Resources
-
-- [Specification](./spec/)
-- [TestSuite](./testing/)
-- [Implementation](./server/)
-
-## Comments
-
-This application is part of the ComarchOSS replacement project, respectively its [_PerformanceManagement](https://github.com/openBackhaul/_PerformanceManagement) module.  
+The inherited spec and testing folders describe the producer only.
+This consumer has no HTTP API, embedding step or Redis dependency.
