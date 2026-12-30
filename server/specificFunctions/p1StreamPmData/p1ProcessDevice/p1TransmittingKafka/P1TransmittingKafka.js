@@ -176,7 +176,7 @@ function findKafkaConnection(targetConsumer, kafkaConnectionList) {
     : [];
 
   const providerConnections = connections.filter((connection) => {
-    return String(connection.type || "").toLowerCase() === "provider";
+    return ["provider", "producer"].includes(String(connection.type || "").toLowerCase());
   });
 
   /*
@@ -266,6 +266,10 @@ function getKafkaConnection(targetConsumer, kafkaConnectionList) {
     clientId: connection.clientId,
     brokers: connection.brokerList,
     auth: connection.auth,
+    ...(connection.securityProtocol && { securityProtocol: connection.securityProtocol }),
+    ...(connection.sslCaLocation && { sslCaLocation: connection.sslCaLocation }),
+    ...(connection.sslCertificateLocation && { sslCertificateLocation: connection.sslCertificateLocation }),
+    ...(connection.sslKeyLocation && { sslKeyLocation: connection.sslKeyLocation }),
     kafkaClientUuid: connection.kafkaClientUuid,
     parameterName: connection.parameterName,
     type: connection.type
@@ -387,19 +391,18 @@ async function run(request) {
         topicName: kafkaConnection.topicName,
         clientId: kafkaConnection.clientId,
         brokers: kafkaConnection.brokers,
+        securityProtocol: kafkaConnection.securityProtocol,
+        sslCaLocation: kafkaConnection.sslCaLocation,
+        sslCertificateLocation: kafkaConnection.sslCertificateLocation,
+        sslKeyLocation: kafkaConnection.sslKeyLocation,
         auth: kafkaConnection.auth || null
       });
 
       if (!topicMessageMap.has(mapKey)) {
+        const { topicName, type, ...kafkaOptions } = kafkaConnection;
         topicMessageMap.set(mapKey, {
-          topicName: kafkaConnection.topicName,
-          kafkaOptions: {
-            clientId: kafkaConnection.clientId,
-            brokers: kafkaConnection.brokers,
-            auth: kafkaConnection.auth,
-            kafkaClientUuid: kafkaConnection.kafkaClientUuid,
-            parameterName: kafkaConnection.parameterName
-          },
+          topicName,
+          kafkaOptions,
           messages: []
         });
       }

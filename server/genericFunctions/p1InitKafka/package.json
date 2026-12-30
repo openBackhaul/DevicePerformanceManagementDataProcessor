@@ -1,0 +1,29 @@
+{
+  "name": "mw-sdn-p1-init-kafka",
+  "version": "1.1.0",
+  "main": "initialize.js",
+  "license": "Unlicense",
+  "files": [
+    "initialize.js",
+    "ErrorsEnum.js",
+    "smoke.cjs",
+    "resolveClient.js"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "test": "node smoke.cjs"
+  },
+  "peerDependencies": {
+    "@confluentinc/kafka-javascript": "^1.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@confluentinc/kafka-javascript": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "onf-core-model-ap": "2.1.2-f"
+  }
+}

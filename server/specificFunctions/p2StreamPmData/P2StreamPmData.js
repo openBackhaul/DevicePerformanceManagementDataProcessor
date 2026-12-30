@@ -213,6 +213,24 @@ async function initialize() {
   });
 
   
+  // Each transmission profile maps format -> client UUID and format -> consumer.
+  const enabledClients = new Set(kafkaInit.kafkaConnectionList
+    .filter(client => client.type !== "consumer").map(client => client.kafkaClientUuid));
+  const consumers = new Set();
+  const qualityProfile = stream["sub-function"].find(node => node["function-name"] === "p1TransmittingKafka");
+  for (const profile of [p1TransmittingKafkaParameters, qualityProfile]) {
+    if (profile?.["is-active"] !== true) continue;
+    const enabledFormats = new Set(profile.parameter
+      .filter(p => p.purpose === "kafkaClient" && enabledClients.has(p.value))
+      .map(p => p["parameter-name"]));
+    for (const param of profile.parameter) {
+      if (param.purpose === "kafkaConsumer" && enabledFormats.has(param["parameter-name"])) {
+        consumers.add(param.value.trim().replace(/_/g, "").toUpperCase());
+      }
+    }
+  }
+  const consumerTypes = [...consumers].join(",");
+
   startReplicaLeaderLoop({
     logger,
     appState,
@@ -237,7 +255,7 @@ async function initialize() {
     readCount: Number(serviceConfig.processingReadCount ?? 10),
     processDeviceParameters: deviceParameters,
     processDevice: p2ProcessDevice,
-    kafkaConsumerTypes: serviceConfig.kafkaConsumerTypes,
+    kafkaConsumerTypes: consumerTypes,
     configFile: loaded.configFile,
     // Preserve the p2 request contract while selecting the actual CC source.
     mwdiReplicaEsClient: mwdiEsClient, // Existing worker input name until the device migration.

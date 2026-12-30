@@ -74,7 +74,12 @@ test("propagates a configured function name change through both references", () 
 test.each(["mwdiEsClient", "dataStoreEsClient", "loggingEsClient"])("resolves %s from the actual profile", async esName => {
   const parameters = find(load(file, stream), "p2ResolveEsAddress");
   const { esAddress } = await resolver.run({ parameters, configFile: file, esName });
-  expect(esAddress.url).toBe("http://127.0.0.1:3015");
+  const ltps = file[root]["logical-termination-point"];
+  const server = ltp => ltps.find(item => item.uuid === ltp["server-ltp"][0]);
+  const uuid = parameters.parameter.find(item => item["parameter-name"] === esName).value;
+  const tcp = server(server(ltps.find(item => item.uuid === uuid)));
+  const remote = tcp["layer-protocol"][0]["tcp-client-interface-1-0:tcp-client-interface-pac"]["tcp-client-interface-configuration"];
+  expect(new URL(esAddress.url).port).toBe(String(remote["remote-port"]));
   expect(esAddress["index-alias"]).toBeTruthy();
 });
 

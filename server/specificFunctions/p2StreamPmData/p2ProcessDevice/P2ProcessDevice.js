@@ -115,18 +115,14 @@ function validateResultCcResponse(response) {
 
 async function createOutputFormats(input, resultCc) {
   const outputFormats = [];
-  const aptFormatter = require(
-    "../../p1StreamPmData/p1ProcessDevice/p1FormattingOutputApt/P1FormattingOutputApt"
-  );
-  const aptResponse = await aptFormatter({
-    parameters: getFunctionParameters(input.parameters, "p1FormattingOutputApt"),
-    "result-cc": resultCc
-  });
-  if (aptResponse && aptResponse["output-format"]) {
-    outputFormats.push({
-      "format-name": aptResponse["format-name"] || "apt-output-format",
-      "output-format": aptResponse["output-format"]
-    });
+  const aptParameters = getFunctionParameters(input.parameters, "p2FormattingOutputApt");
+  if (aptParameters["is-active"] === true) {
+    const formatApt = require("../p3ProcessDevice/p2FormattingOutputApt");
+    const apt = formatApt({ "result-cc": resultCc });
+    if (!apt["output-format"]) {
+      throw createProcessingError("output format missing or invalid", "p2FormattingOutputApt");
+    }
+    outputFormats.push(apt);
   }
 
   const onfResponse = await p2FormattingOutputOnf({

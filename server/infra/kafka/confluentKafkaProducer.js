@@ -31,30 +31,22 @@ function getTlsConfig(options) {
     getStringValue(options && options.sslCaLocation) ||
     getStringValue(params && params.sslCaLocation) ||
     getStringValue(auth["ssl.ca.location"]) ||
-    getStringValue(auth.sslCaLocation) ||
-    getStringValue(global.KAFKA_SSL_CA_LOCATION) ||
-    getStringValue(process.env.KAFKA_SSL_CA_LOCATION);
+    getStringValue(auth.sslCaLocation);
   const certLocation =
     getStringValue(options && options.sslCertificateLocation) ||
     getStringValue(params && params.sslCertificateLocation) ||
     getStringValue(auth["ssl.certificate.location"]) ||
-    getStringValue(auth.sslCertificateLocation) ||
-    getStringValue(global.KAFKA_SSL_CERTIFICATE_LOCATION) ||
-    getStringValue(process.env.KAFKA_SSL_CERTIFICATE_LOCATION);
+    getStringValue(auth.sslCertificateLocation);
   const keyLocation =
     getStringValue(options && options.sslKeyLocation) ||
     getStringValue(params && params.sslKeyLocation) ||
     getStringValue(auth["ssl.key.location"]) ||
-    getStringValue(auth.sslKeyLocation) ||
-    getStringValue(global.KAFKA_SSL_KEY_LOCATION) ||
-    getStringValue(process.env.KAFKA_SSL_KEY_LOCATION);
+    getStringValue(auth.sslKeyLocation);
   const keyPassword =
     getStringValue(options && options.sslKeyPassword) ||
     getStringValue(params && params.sslKeyPassword) ||
     getStringValue(auth["ssl.key.password"]) ||
-    getStringValue(auth.sslKeyPassword) ||
-    getStringValue(global.KAFKA_SSL_KEY_PASSWORD) ||
-    getStringValue(process.env.KAFKA_SSL_KEY_PASSWORD);
+    getStringValue(auth.sslKeyPassword);
 
   const tlsConfig = {};
 
@@ -142,19 +134,7 @@ function getConfiguredBrokers(options) {
     return [`${host}:${port}`];
   }
 
-  const runtimeBrokers = normalizeBrokerList(
-    (options && options.kafkaBootstrapServers) ||
-    global.KAFKA_BOOTSTRAP_SERVERS ||
-    process.env.KAFKA_BOOTSTRAP_SERVERS
-  );
-
-  if (runtimeBrokers.length > 0) {
-    return runtimeBrokers;
-  }
-
-  throw new Error(
-    "Kafka broker configuration missing. Expected options.brokers, options.brokerList, p1TransmittingKafkaParameters with brokerList/brokers or ipv-4-address + remote-port, or KAFKA_BOOTSTRAP_SERVERS/runtime kafkaBootstrapServers."
-  );
+  throw new Error("Kafka broker configuration missing. Supply the resolved broker list.");
 }
 
 function getConfiguredClientId(options) {
@@ -163,8 +143,6 @@ function getConfiguredClientId(options) {
   return (
     getStringValue(options && options.clientId) ||
     getStringValue(params.clientId) ||
-    getStringValue(global.KAFKA_CLIENT_ID) ||
-    getStringValue(process.env.KAFKA_CLIENT_ID) ||
     "dpmdp-producer"
   );
 }
@@ -176,9 +154,7 @@ function buildProducerConfig(options) {
 
   const securityProtocol =
     getStringValue(options && options.securityProtocol) ||
-    getStringValue(params.securityProtocol) ||
-    getStringValue(global.KAFKA_SECURITY_PROTOCOL) ||
-    getStringValue(process.env.KAFKA_SECURITY_PROTOCOL);
+    getStringValue(params.securityProtocol);
 
   const auth = (options && options.auth) || params.auth || {};
   const debug =

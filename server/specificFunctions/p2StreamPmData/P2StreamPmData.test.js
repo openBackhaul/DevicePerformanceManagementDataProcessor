@@ -52,6 +52,11 @@ const { run, _internal } = require("./P2StreamPmData");
 
 describe("P2StreamPmData common runtime integration", () => {
   let parameters;
+  function connection(parameterName) {
+    const client = findFunctionNode(parameters, "p1InitKafka").parameter
+      .find(p => p["parameter-name"] === parameterName);
+    return { parameterName, kafkaClientUuid: client.value, topicName: "topic-a" };
+  }
   const configFile = require("../../../spec/DevicePerformanceManagementDataProcessor+config.json");
   beforeEach(() => {
     jest.clearAllMocks();
@@ -62,14 +67,23 @@ describe("P2StreamPmData common runtime integration", () => {
       service: {
         concurrency: 2,
         maxProcessingConcurrency: 8,
-        processingReadCount: 6,
-        kafkaConsumerTypes: "APT,MYCOM,NETEXPLORER"
+        processingReadCount: 6
       }
     });
     parameters = loadFunctionParameters(configFile, "p2StreamPmData");
     p1LoadParameters.run.mockResolvedValue({ parameters, configFile });
-    p1InitKafka.run.mockResolvedValue({ kafkaConnectionList: [{ topicName: "topic-a" }] });
+    p1InitKafka.run.mockResolvedValue({ kafkaConnectionList: ["aptProvider", "mycomProvider", "netexplorerProvider"].map(connection) });
   });
+
+  test.each([[[], ""], [["mycomProvider"], "MYCOM"], [["pmDataQualityProvider"], "PMDATAQUALITY"]])(
+    "only queues device formats with enabled destinations %p", async (providers, expected) => {
+      p1InitKafka.run.mockResolvedValueOnce({
+        kafkaConnectionList: providers.map(connection)
+      });
+      await run();
+      expect(startProcessingWorkerPoolRedis.mock.calls[0][0].kafkaConsumerTypes).toBe(expected);
+    }
+  );
 
   test("inactive stream starts no services and can be activated on a later embed", async () => {
     parameters["is-active"] = false;
@@ -230,7 +244,7 @@ describe("P2StreamPmData common runtime integration", () => {
     await expect(run()).rejects.toMatchObject({ message: "Parameters missing or invalid" });
 
     await expect(run()).resolves.toEqual(expect.objectContaining({
-      kafkaConnectionList: [{ topicName: "topic-a" }]
+      kafkaConnectionList: ["aptProvider", "mycomProvider", "netexplorerProvider"].map(connection)
     }));
     expect(p1LoadParameters.run).toHaveBeenCalledTimes(2);
   });
