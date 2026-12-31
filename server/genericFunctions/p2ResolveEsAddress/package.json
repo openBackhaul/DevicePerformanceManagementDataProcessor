@@ -4,7 +4,17 @@
   "description": "Resolve an Elasticsearch address from DPMDP function parameters and ONF client LTPs",
   "license": "Unlicense",
   "main": "P2ResolveEsAddress.js",
-  "files": ["P2ResolveEsAddress.js", "smoke.cjs"],
-  "engines": { "node": ">=16" },
-  "scripts": { "test": "node smoke.cjs" }
+  "files": [
+    "P2ResolveEsAddress.js",
+    "smoke.cjs"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "test": "node smoke.cjs"
+  },
+  "dependencies": {
+    "onf-core-model-ap": "2.1.2-f"
+  }
 }

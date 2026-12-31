@@ -1,7 +1,7 @@
 const onfAdapter = require("../infra/onf/onfAdapter");
 
-function getLayerProtocol(ltp) {
-  return (((ltp || {})["layer-protocol"]) || [])[0] || {};
+function getLayerProtocol(ltp, attrs) {
+  return (((ltp || {})[attrs.LOGICAL_TERMINATION_POINT.LAYER_PROTOCOL]) || [])[0] || {};
 }
 
 async function readEsAddress(configFile, esClientUuid) {
@@ -48,7 +48,7 @@ async function readEsAddress(configFile, esClientUuid) {
   }
 
   const esPac =
-    getLayerProtocol(esLtp)[attrs.LAYER_PROTOCOL.ES_CLIENT_INTERFACE_PAC] || {};
+    getLayerProtocol(esLtp, attrs)[attrs.LAYER_PROTOCOL.ES_CLIENT_INTERFACE_PAC] || {};
   const esCfg = esPac[attrs.ES_CLIENT.CONFIGURATION] || {};
   const esStatus = esPac["elasticsearch-client-interface-status"] || {};
 
@@ -68,30 +68,30 @@ async function readEsAddress(configFile, esClientUuid) {
     throw new Error("service-records-policy could not be resolved");
   } */
 
-  const operationalState = esStatus["operational-state"];
+  const operationalState = esStatus[attrs.OPERATION_CLIENT.OPERATIONAL_STATE];
   if (!operationalState) {
     throw new Error("operational-state could not be resolved");
   }
 
-  const lifeCycleState = esStatus["life-cycle-state"];
+  const lifeCycleState = esStatus[attrs.OPERATION_CLIENT.LIFE_CYCLE_STATE];
   if (!lifeCycleState) {
     throw new Error("life-cycle-state could not be resolved");
   }
 
   return {
-    uuid: esClientUuid,
+    [attrs.GLOBAL_CLASS.UUID]: esClientUuid,
     url:
       String(remoteProtocol).toLowerCase() +
       "://" +
       onfAdapter.remoteAddressToHost(remoteAddress) +
       ":" +
       remotePort,
-    "index-alias": indexAlias,
-    "api-key": apiKey,
+    [attrs.ES_CLIENT.INDEX_ALIAS]: indexAlias,
+    [attrs.ES_CLIENT.API_KEY]: apiKey,
     //TODO: check if service-records-policy is needed for DPMDP because its not specified in the \spec\DevicePerformanceManagementDataProcessor+config.json and database/config.json files.
     /* "service-records-policy": serviceRecordsPolicy, */
-    "operational-state": operationalState,
-    "life-cycle-state": lifeCycleState
+    [attrs.OPERATION_CLIENT.OPERATIONAL_STATE]: operationalState,
+    [attrs.OPERATION_CLIENT.LIFE_CYCLE_STATE]: lifeCycleState
   };
 }
 

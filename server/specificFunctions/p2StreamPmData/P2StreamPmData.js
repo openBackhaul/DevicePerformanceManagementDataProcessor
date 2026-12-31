@@ -1,3 +1,4 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 const os = require("os");
 const crypto = require("crypto");
 const { findFunctionNode, getParamFromFunction } = require("../../utils/functionTree");
@@ -175,7 +176,7 @@ async function initialize() {
       esName
     });
     const entry = esResolverParameters.parameter.find(item => item?.["parameter-name"] === esName);
-    return { ...esAddress, uuid: entry.value };
+    return { ...esAddress, [attrs.GLOBAL_CLASS.UUID]: entry.value };
   }
 
   const mwdiEsClient = await resolveClient("mwdiEsClient");
@@ -202,7 +203,7 @@ async function initialize() {
   }
 
   logger.info(
-    { mwdiReadMode: "direct", ccSourceIndex: mwdiEsClient["index-alias"] },
+    { mwdiReadMode: "direct", ccSourceIndex: mwdiEsClient[attrs.ES_CLIENT.INDEX_ALIAS] },
     "Selected MWDI discovery and CC read mode"
   );
 

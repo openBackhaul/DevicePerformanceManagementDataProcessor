@@ -1,16 +1,17 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 // Reconcile the published v1.2 JSON with +profileInstances.yaml without
 // changing the control construct returned to callers or writing to disk.
 const fn = "dpmdp-1-2-0-function-p-";
 const str = "dpmdp-1-2-0-string-p-";
 const derived = id => "{derived from " + str + id + "/stringValue}";
 const functionPac = "function-profile-1-0:function-profile-pac";
-const stringPac = "string-profile-1-0:string-profile-pac";
+const stringPac = attrs.STRING_PROFILE.PAC;
 
 function applyProfileCorrections(profiles) {
-  if (profiles.some(profile => !profile?.uuid)) return profiles;
-  const ids = new Set(profiles.map(profile => profile?.uuid));
+  if (profiles.some(profile => !profile?.[attrs.GLOBAL_CLASS.UUID])) return profiles;
+  const ids = new Set(profiles.map(profile => profile?.[attrs.GLOBAL_CLASS.UUID]));
   if (!ids.has(fn + "020")) return profiles;
-  const selectors = profiles.find(p => p.uuid === fn + "020")[functionPac]
+  const selectors = profiles.find(p => p[attrs.GLOBAL_CLASS.UUID] === fn + "020")[functionPac]
     ?.["function-profile-capability"]?.["parameter-list"] || [];
   const deviceSelectors = selectors.filter(ref => /^dpmdp-1-2-0-string-p-15[1-7]$/.test(ref.parameter));
   const aiIds = {
@@ -20,22 +21,22 @@ function applyProfileCorrections(profiles) {
   };
 
   return profiles.map(profile => {
-    const name = profile[stringPac]?.["string-profile-capability"]?.["string-name"];
+    const name = profile[stringPac]?.[attrs.STRING_PROFILE.CAPABILITY]?.[attrs.STRING_PROFILE.STRING_NAME];
     const aiId = aiIds[name];
-    if (aiId && profile.uuid === str + (Number(aiId) + 200) && !ids.has(str + aiId)) {
-      return { ...profile, uuid: str + aiId };
+    if (aiId && profile[attrs.GLOBAL_CLASS.UUID] === str + (Number(aiId) + 200) && !ids.has(str + aiId)) {
+      return { ...profile, [attrs.GLOBAL_CLASS.UUID]: str + aiId };
     }
-    if (profile.uuid === str + "183" &&
-        profile[stringPac]?.["string-profile-configuration"]?.["string-value"] === "p2CalculateInterfacePmDataQuality") {
+    if (profile[attrs.GLOBAL_CLASS.UUID] === str + "183" &&
+        profile[stringPac]?.[attrs.STRING_PROFILE.CONFIGURATION]?.[attrs.STRING_PROFILE.STRING_VALUE] === "p2CalculateInterfacePmDataQuality") {
       return { ...profile, [stringPac]: { ...profile[stringPac],
-        "string-profile-configuration": { ...profile[stringPac]["string-profile-configuration"],
-          "string-value": "p1CalculateInterfacePmDataQuality" }
+        [attrs.STRING_PROFILE.CONFIGURATION]: { ...profile[stringPac][attrs.STRING_PROFILE.CONFIGURATION],
+          [attrs.STRING_PROFILE.STRING_VALUE]: "p1CalculateInterfacePmDataQuality" }
       } };
     }
     const pac = profile[functionPac];
     if (!pac) return profile;
     const cap = { ...pac["function-profile-capability"] };
-    let uuid = profile.uuid;
+    let uuid = profile[attrs.GLOBAL_CLASS.UUID];
     if (uuid === derived("273") && !ids.has(fn + "440")) {
       uuid = fn + "440";
       cap["function-name"] = derived("273");
@@ -57,7 +58,7 @@ function applyProfileCorrections(profiles) {
     if (uuid === fn + "820" && !ids.has(fn + "840")) {
       cap["sub-function-list"] = (cap["sub-function-list"] || []).filter(id => id !== fn + "840");
     }
-    return { ...profile, uuid, [functionPac]: { ...pac, "function-profile-capability": cap } };
+    return { ...profile, [attrs.GLOBAL_CLASS.UUID]: uuid, [functionPac]: { ...pac, "function-profile-capability": cap } };
   });
 }
 

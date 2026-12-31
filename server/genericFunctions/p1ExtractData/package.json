@@ -1,0 +1,11 @@
+{
+  "name": "mw-sdn-p1-extract-data",
+  "version": "1.0.0",
+  "description": "Extract selected DPMDP control construct fields with ancestor identifiers",
+  "license": "Unlicense",
+  "main": "P1ExtractData.js",
+  "files": ["P1ExtractData.js", "fieldsSelector.js", "ErrorsEnum.js", "smoke.cjs"],
+  "engines": { "node": ">=16" },
+  "scripts": { "test": "node smoke.cjs" },
+  "dependencies": { "onf-core-model-ap": "2.1.2-f" }
+}

@@ -1,3 +1,4 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 const format = require(".");
 const previous = require("../../../p1StreamPmData/p1ProcessDevice/p1FormattingOutputApt/P1FormattingOutputApt");
 const fixture = require("../../../p1StreamPmData/p1ProcessDevice/p1FormattingOutputApt/datasets/cc_clean_CO01715.json");
@@ -9,8 +10,8 @@ function convert(record) {
   const result = format({ "result-cc": {
     equipment: [], "equipment-augment-1-0:control-construct-pac": { "external-label": "site" },
     "batch-timestamp": "2026-12-29T00:00:00Z",
-    "logical-termination-point": [{ uuid: "ec", "layer-protocol": [{
-      "layer-protocol-name": "ETHERNET_CONTAINER_LAYER",
+    [attrs.CONTROL_CONSTRUCT.LOGICAL_TERMINATION_POINT]: [{ [attrs.GLOBAL_CLASS.UUID]: "ec", [attrs.LOGICAL_TERMINATION_POINT.LAYER_PROTOCOL]: [{
+      [attrs.LAYER_PROTOCOL.LAYER_PROTOCOL_NAME]: "ETHERNET_CONTAINER_LAYER",
       "ethernet-container-2-0:ethernet-container-pac": {
         "ethernet-container-historical-performances": { "historical-performance-data-list": [record] }
       }

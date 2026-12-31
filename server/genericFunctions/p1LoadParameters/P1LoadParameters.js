@@ -1,3 +1,4 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 const { loadConfigFile } = require("../../utils/config");
 const onfAdapter = require("../../infra/onf/onfAdapter.js");
 const { loadFunctionParameters } = require("../../utils/functionTree");
@@ -9,8 +10,8 @@ function isConfigSchemaValid(configFile) {
     return false;
   }
   const controlConstruct = configFile["core-model-1-4:control-construct"] || configFile;
-  const profileCollection = (controlConstruct || {})["profile-collection"] || {};
-  return Array.isArray(profileCollection.profile);
+  const profileCollection = (controlConstruct || {})[attrs.CONTROL_CONSTRUCT.PROFILE_COLLECTION] || {};
+  return Array.isArray(profileCollection[attrs.PROFILE_COLLECTION.PROFILE]);
 }
 
 /**

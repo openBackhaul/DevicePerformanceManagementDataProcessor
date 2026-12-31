@@ -1,3 +1,4 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 jest.mock("../infra/onf/onfAdapter", () => ({ readControlConstruct: jest.fn() }));
 jest.mock("../service/LoggingService", () => ({ getLogger: () => ({ error: jest.fn() }) }));
 const { loadFunctionParameters: load, findFunctionNode: find, getParamsByPurpose } = require("./functionTree");
@@ -51,10 +52,10 @@ test("reads both earlier versions", () => {
 test.each(["cycle", "missing child", "missing parameter", "duplicate", "missing selector", "invalid name"])
   ("maps %s to the loader schema error", async fault => {
     const configFile = JSON.parse(JSON.stringify(file));
-    const profiles = configFile[root]["profile-collection"].profile;
-    const profile = id => profiles.find(p => p.uuid.endsWith("function-p-" + id));
+    const profiles = configFile[root][attrs.CONTROL_CONSTRUCT.PROFILE_COLLECTION][attrs.PROFILE_COLLECTION.PROFILE];
+    const profile = id => profiles.find(p => p[attrs.GLOBAL_CLASS.UUID].endsWith("function-p-" + id));
     const device = profile("150")[pac][cap];
-    if (fault === "cycle") device["sub-function-list"].push(profile("020").uuid);
+    if (fault === "cycle") device["sub-function-list"].push(profile("020")[attrs.GLOBAL_CLASS.UUID]);
     if (fault === "missing child") device["sub-function-list"].push("missing");
     if (fault === "missing parameter") device["parameter-list"] = [{ parameter: "missing" }];
     if (fault === "duplicate") profiles.push(profile("150"));
@@ -65,8 +66,8 @@ test.each(["cycle", "missing child", "missing parameter", "duplicate", "missing 
 
 test("propagates a configured function name change through both references", () => {
   const copy = JSON.parse(JSON.stringify(file));
-  const selector = copy[root]["profile-collection"].profile.find(p => p.uuid.endsWith("string-p-154"));
-  selector["string-profile-1-0:string-profile-pac"]["string-profile-configuration"]["string-value"] = "customApt";
+  const selector = copy[root][attrs.CONTROL_CONSTRUCT.PROFILE_COLLECTION][attrs.PROFILE_COLLECTION.PROFILE].find(p => p[attrs.GLOBAL_CLASS.UUID].endsWith("string-p-154"));
+  selector[attrs.STRING_PROFILE.PAC][attrs.STRING_PROFILE.CONFIGURATION][attrs.STRING_PROFILE.STRING_VALUE] = "customApt";
   expect(find(load(copy, stream), "customApt")).toBeTruthy();
   expect(load(copy, "customApt")["function-name"]).toBe("customApt");
 });
@@ -74,18 +75,18 @@ test("propagates a configured function name change through both references", () 
 test.each(["mwdiEsClient", "dataStoreEsClient", "loggingEsClient"])("resolves %s from the actual profile", async esName => {
   const parameters = find(load(file, stream), "p2ResolveEsAddress");
   const { esAddress } = await resolver.run({ parameters, configFile: file, esName });
-  const ltps = file[root]["logical-termination-point"];
-  const server = ltp => ltps.find(item => item.uuid === ltp["server-ltp"][0]);
+  const ltps = file[root][attrs.CONTROL_CONSTRUCT.LOGICAL_TERMINATION_POINT];
+  const server = ltp => ltps.find(item => item[attrs.GLOBAL_CLASS.UUID] === ltp[attrs.LOGICAL_TERMINATION_POINT.SERVER_LTP][0]);
   const uuid = parameters.parameter.find(item => item["parameter-name"] === esName).value;
-  const tcp = server(server(ltps.find(item => item.uuid === uuid)));
-  const remote = tcp["layer-protocol"][0]["tcp-client-interface-1-0:tcp-client-interface-pac"]["tcp-client-interface-configuration"];
-  expect(new URL(esAddress.url).port).toBe(String(remote["remote-port"]));
-  expect(esAddress["index-alias"]).toBeTruthy();
+  const tcp = server(server(ltps.find(item => item[attrs.GLOBAL_CLASS.UUID] === uuid)));
+  const remote = tcp[attrs.LOGICAL_TERMINATION_POINT.LAYER_PROTOCOL][0][attrs.LAYER_PROTOCOL.TCP_CLIENT_INTERFACE_PAC][attrs.TCP_CLIENT.CONFIGURATION];
+  expect(new URL(esAddress.url).port).toBe(String(remote[attrs.TCP_CLIENT.REMOTE_PORT]));
+  expect(esAddress[attrs.ES_CLIENT.INDEX_ALIAS]).toBeTruthy();
 });
 
 test.each([true, false, "false", "true", undefined, 1])("only boolean true activates a profile (%p)", flag => {
   const copy = JSON.parse(JSON.stringify(file));
-  const profile = copy[root]["profile-collection"].profile.find(p => p[pac]?.[cap]["function-name"] === stream);
+  const profile = copy[root][attrs.CONTROL_CONSTRUCT.PROFILE_COLLECTION][attrs.PROFILE_COLLECTION.PROFILE].find(p => p[pac]?.[cap]["function-name"] === stream);
   profile[pac]["function-profile-configuration"]["is-active"] = flag;
   expect(load(copy, stream)["is-active"]).toBe(flag === true);
 });

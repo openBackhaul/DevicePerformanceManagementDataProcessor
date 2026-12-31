@@ -1,4 +1,4 @@
-const assert = require("node:assert/strict");
+ const assert = require("node:assert/strict");
 const { createInitializer } = require(".");
 const parameters = { parameter: [
   { purpose: "kafkaClient", "parameter-name": "aptProvider", value: "uuid" },

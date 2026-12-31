@@ -1,3 +1,4 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 jest.mock('../../infra/elasticSearch/storageOptimization', () => ({ prepareStorage: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('../../runtime/kafka/kafkaPayloadCleanupWorker', () => ({ start: jest.fn().mockResolvedValue(undefined) }));
 jest.mock("../../utils/config", () => ({ loadRuntimeConfig: jest.fn() }));
@@ -136,7 +137,7 @@ describe("P2StreamPmData common runtime integration", () => {
     await run();
     const context = startReplicaLeaderLoop.mock.calls[0][0];
     expect(context.mwdiEsClient).toMatchObject({
-      uuid: parameter[0].value, url: "http://127.0.0.1:3015"
+      [attrs.GLOBAL_CLASS.UUID]: parameter[0].value, url: "http://127.0.0.1:3015"
     });
     expect(context.mwdiReplicaEsClient).toBeUndefined();
     expect(context.runtimeConfig.service.mwdiReadMode).toBe("direct");
@@ -185,7 +186,7 @@ describe("P2StreamPmData common runtime integration", () => {
     expect(require("../../core/replicaStateStore.js").loadLastReplicaTime)
       .not.toHaveBeenCalled();
     expect(startProcessingWorkerPoolRedis).toHaveBeenCalledWith(expect.objectContaining({
-      mwdiReplicaEsClient: expect.objectContaining({ uuid: "dpmdp-1-2-0-es-c-es-1-0-0-007" }),
+      mwdiReplicaEsClient: expect.objectContaining({ [attrs.GLOBAL_CLASS.UUID]: "dpmdp-1-2-0-es-c-es-1-0-0-007" }),
       processDevice: require("./p2ProcessDevice/P2ProcessDevice")
     }));
     expect(startReplicaLeaderLoop).toHaveBeenCalledWith(expect.objectContaining({
@@ -205,7 +206,7 @@ describe("P2StreamPmData common runtime integration", () => {
     } });
     await run();
     expect(storage.prepareStorage).toHaveBeenCalledWith(
-      expect.objectContaining({ uuid: 'dpmdp-1-2-0-es-c-es-1-0-0-021' }), expect.any(Object), expect.any(Object)
+      expect.objectContaining({ [attrs.GLOBAL_CLASS.UUID]: 'dpmdp-1-2-0-es-c-es-1-0-0-021' }), expect.any(Object), expect.any(Object)
     );
     const options = { cleanupEnabled: enabled, cleanupBatchSize: 25, cleanupMaxBacklog: 200 };
     expect(cleanup.start).toHaveBeenCalledWith(expect.objectContaining(options));

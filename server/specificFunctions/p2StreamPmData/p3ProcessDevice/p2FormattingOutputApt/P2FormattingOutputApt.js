@@ -1,7 +1,8 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 const ERRORS = require('./ErrorsEnum');
 
 const EQUIP = 'equipment';
-const LTP = 'logical-termination-point';
+const LTP = attrs.CONTROL_CONSTRUCT.LOGICAL_TERMINATION_POINT;
 const EQP_AUG = 'equipment-augment-1-0:control-construct-pac';
 
 const p2FormattingOutputApt = (input) => {
@@ -30,12 +31,12 @@ const p2FormattingOutputApt = (input) => {
     const ethernetContainerList = [];
 
     for (const ltp of Object.values(ltpObjs)) {
-      const layerProtocol = ltp['layer-protocol']?.[0];
+      const layerProtocol = ltp[attrs.LOGICAL_TERMINATION_POINT.LAYER_PROTOCOL]?.[0];
       if (!layerProtocol) {
         continue;
       }
 
-      const lpName = layerProtocol['layer-protocol-name'];
+      const lpName = layerProtocol[attrs.LAYER_PROTOCOL.LAYER_PROTOCOL_NAME];
 
       if (typeof lpName !== 'string') return ERRORS.RESULTCC_INVALID;
       if (lpName.endsWith('AIR_LAYER')) {
@@ -93,7 +94,7 @@ function buildAirInterface(
       'mount-name': mountName,
       'link-endpoint-id': ltpAug?.['external-label'],
       'link-id': ltpAug?.['link-id']?.substring(0, 9),
-      'logical-termination-point-id': ltp.uuid,
+      'logical-termination-point-id': ltp[attrs.GLOBAL_CLASS.UUID],
       'link-aggregation-identifiers':
         resolveLinkAggregationIdentifiers(ltp, allLtps)
     },
@@ -180,21 +181,21 @@ function resolveLinkAggregationIdentifiers(ltp, allLtps) {
   for (const uuid of parallel) {
 
     const target = Object.values(allLtps)
-      .find(x => x.uuid === uuid);
+      .find(x => x[attrs.GLOBAL_CLASS.UUID] === uuid);
 
     if (!target) {
       continue;
     }
 
-    const targetLp = target?.['layer-protocol']?.[0];
-    const lpName = targetLp?.['layer-protocol-name'];
+    const targetLp = target?.[attrs.LOGICAL_TERMINATION_POINT.LAYER_PROTOCOL]?.[0];
+    const lpName = targetLp?.[attrs.LAYER_PROTOCOL.LAYER_PROTOCOL_NAME];
 
     const aug = target?.['ltp-augment-1-0:ltp-augment-pac'];
 
     // AIR interface aggregation
     if (lpName?.endsWith('LAYER_PROTOCOL_NAME_TYPE_AIR_LAYER')) {
       result.push({
-        uuid,
+        [attrs.GLOBAL_CLASS.UUID]: uuid,
         'link-id': aug?.['link-id']?.substring(0, 9)
       });
     }
@@ -202,7 +203,7 @@ function resolveLinkAggregationIdentifiers(ltp, allLtps) {
     // WIRE interface aggregation
     if (lpName?.endsWith('LAYER_PROTOCOL_NAME_TYPE_WIRE_LAYER')) {
       result.push({
-        uuid,
+        [attrs.GLOBAL_CLASS.UUID]: uuid,
         'interface-name': aug?.['original-ltp-name']
       });
     }
@@ -273,7 +274,7 @@ function buildEthernetContainer(ltp, layerProtocol, mountName) {
     'ethernet-container-identifiers': {
       'mount-name': mountName,
       'interface-name': ltpAug?.['original-ltp-name'],
-      'logical-termination-point-id': ltp.uuid
+      'logical-termination-point-id': ltp[attrs.GLOBAL_CLASS.UUID]
     },
 
     'ethernet-container-performance-measurements-list':

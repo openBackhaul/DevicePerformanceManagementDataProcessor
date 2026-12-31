@@ -1,3 +1,4 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 const onfAdapter = require("../onf/onfAdapter");
 const { withRetry } = require("../../utils/retry");
 
@@ -42,21 +43,21 @@ async function ensureIndex(client, indexName, mappingBody, logger) {
 async function ensureIndicesAndMappings(esClients, logger) {
   const replicaClient = esClients.mwdiReplicaEsClient && await onfAdapter.getEsClient(
     false,
-    esClients.mwdiReplicaEsClient.uuid,
+    esClients.mwdiReplicaEsClient[attrs.GLOBAL_CLASS.UUID],
     esClients.mwdiReplicaEsClient,
     logger
   );
 
   const loggingClient = await onfAdapter.getEsClient(
     false,
-    esClients.loggingEsClient.uuid,
+    esClients.loggingEsClient[attrs.GLOBAL_CLASS.UUID],
     esClients.loggingEsClient,
     logger
   );
 
   const dataStoreClient = await onfAdapter.getEsClient(
     false,
-    esClients.dataStoreEsClient.uuid,
+    esClients.dataStoreEsClient[attrs.GLOBAL_CLASS.UUID],
     esClients.dataStoreEsClient,
     logger
   );
@@ -64,22 +65,22 @@ async function ensureIndicesAndMappings(esClients, logger) {
   if (replicaClient) {
     await ensureIndex(
       replicaClient,
-      esClients.mwdiReplicaEsClient["index-alias"],
+      esClients.mwdiReplicaEsClient[attrs.ES_CLIENT.INDEX_ALIAS],
       {
         mappings: {
           properties: {
             "core-model-1-4:control-construct": { type: "flattened" },
             "last-complete-control-construct-update-time": { type: "date" },
-            "operation-name": { type: "text" },
-            originator: { type: "text" },
-            "release-number": { type: "text" },
-            "response-code": { type: "integer" },
-            "stringified-body": { type: "text" },
-            "stringified-response": { type: "text" },
-            timestamp: { type: "date"},
-            "trace-indicator": { type: "text" },
-            user : { type: "text"},
-            "x-correlator": { type: "keyword"}
+            [attrs.SERVICE_RECORD_PROFILE.OPERATION_NAME]: { type: "text" },
+            [attrs.SERVICE_RECORD_PROFILE.ORIGINATOR]: { type: "text" },
+            [attrs.HTTP_SERVER.RELEASE_NUMBER]: { type: "text" },
+            [attrs.SERVICE_RECORD_PROFILE.RESPONSE_CODE]: { type: "integer" },
+            [attrs.SERVICE_RECORD_PROFILE.STRINGIFIED_BODY]: { type: "text" },
+            [attrs.SERVICE_RECORD_PROFILE.STRINGIFIED_RESPONSE]: { type: "text" },
+            [attrs.SERVICE_RECORD_PROFILE.TIMESTAMP]: { type: "date"},
+            [attrs.SERVICE_RECORD_PROFILE.TRACE_INDICATOR]: { type: "text" },
+            [attrs.SERVICE_RECORD_PROFILE.USER]: { type: "text"},
+            [attrs.SERVICE_RECORD_PROFILE.XCORRELATOR]: { type: "keyword"}
           }
         }
       },
@@ -89,7 +90,7 @@ async function ensureIndicesAndMappings(esClients, logger) {
 
   await ensureIndex(
     loggingClient,
-    esClients.loggingEsClient["index-alias"],
+    esClients.loggingEsClient[attrs.ES_CLIENT.INDEX_ALIAS],
     {
       mappings: {
         properties: {
@@ -111,7 +112,7 @@ async function ensureIndicesAndMappings(esClients, logger) {
 
   await ensureIndex(
     dataStoreClient,
-    esClients.dataStoreEsClient["index-alias"],
+    esClients.dataStoreEsClient[attrs.ES_CLIENT.INDEX_ALIAS],
     {
       mappings: {
         properties: {
@@ -134,7 +135,7 @@ async function ensureIndicesAndMappings(esClients, logger) {
           "interface-metadata-list": {
             type: "nested",
             properties: {
-              uuid: { type: "keyword" },
+              [attrs.GLOBAL_CLASS.UUID]: { type: "keyword" },
               mostRecentPeriodEndTime: { type: "date" },
               mostRecentPeriodEndTime24: { type: "date" }
             }

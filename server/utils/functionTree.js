@@ -1,3 +1,4 @@
+const attrs = require("onf-core-model-ap/applicationPattern/onfModel/constants/OnfAttributes");
 const { applyProfileCorrections } = require("./profileCorrections");
 
 function getControlConstruct(configFile) {
@@ -5,7 +6,7 @@ function getControlConstruct(configFile) {
 }
 
 function getProfileList(configFile) {
-  return (((getControlConstruct(configFile) || {})["profile-collection"] || {}).profile) || [];
+  return (((getControlConstruct(configFile) || {})[attrs.CONTROL_CONSTRUCT.PROFILE_COLLECTION] || {})[attrs.PROFILE_COLLECTION.PROFILE]) || [];
 }
 
 function getFunctionProfileData(profile) {
@@ -18,11 +19,11 @@ function getFunctionProfileData(profile) {
 }
 
 function getStringProfileData(profile) {
-  const pac = profile["string-profile-1-0:string-profile-pac"] || {};
+  const pac = profile[attrs.STRING_PROFILE.PAC] || {};
 
   return {
-    capability: pac["string-profile-capability"] || profile.capability || {},
-    configuration: pac["string-profile-configuration"] || profile.configuration || {}
+    capability: pac[attrs.STRING_PROFILE.CAPABILITY] || profile.capability || {},
+    configuration: pac[attrs.STRING_PROFILE.CONFIGURATION] || profile.configuration || {}
   };
 }
 
@@ -38,17 +39,17 @@ function resolveName(profile, byUuid) {
   if (!name.startsWith("{")) return name;
   const match = /^\{derived from ([^/\s]+)\/stringValue\}$/.exec(name);
   const target = match && byUuid.get(match[1]);
-  const value = target && getStringProfileData(target).configuration["string-value"];
+  const value = target && getStringProfileData(target).configuration[attrs.STRING_PROFILE.STRING_VALUE];
   if (typeof value !== "string" || !value.trim() || value.startsWith("{")) {
-    schemaError("Invalid function reference in " + profile.uuid);
+    schemaError("Invalid function reference in " + profile[attrs.GLOBAL_CLASS.UUID]);
   }
   return value;
 }
 
 function buildFunctionNode(functionProfile, byUuid, ancestors = new Set()) {
-  const legacy = /^dpmdp-1-[01]-0-/.test(functionProfile.uuid);
-  if (ancestors.has(functionProfile.uuid)) schemaError("Profile cycle at " + functionProfile.uuid);
-  ancestors.add(functionProfile.uuid);
+  const legacy = /^dpmdp-1-[01]-0-/.test(functionProfile[attrs.GLOBAL_CLASS.UUID]);
+  if (ancestors.has(functionProfile[attrs.GLOBAL_CLASS.UUID])) schemaError("Profile cycle at " + functionProfile[attrs.GLOBAL_CLASS.UUID]);
+  ancestors.add(functionProfile[attrs.GLOBAL_CLASS.UUID]);
   const functionData = getFunctionProfileData(functionProfile);
 
   const node = {
@@ -67,20 +68,20 @@ function buildFunctionNode(functionProfile, byUuid, ancestors = new Set()) {
     const stringData = getStringProfileData(stringProfile);
 
     const purpose = stringData.capability["string-purpose"] || stringData.capability.purpose || "";
-    if (!stringData.capability["string-name"]) schemaError("Invalid parameter " + parameterRef.parameter);
+    if (!stringData.capability[attrs.STRING_PROFILE.STRING_NAME]) schemaError("Invalid parameter " + parameterRef.parameter);
     const parameter = {
-      "parameter-name": stringData.capability["string-name"],
+      "parameter-name": stringData.capability[attrs.STRING_PROFILE.STRING_NAME],
       purpose: purpose === "subfunctionName" ? "subfunction name" : purpose,
       owner: parameterRef.owner || "platform",
-      value: stringData.configuration["string-value"]
+      value: stringData.configuration[attrs.STRING_PROFILE.STRING_VALUE]
     };
 
-    if (stringData.capability.pattern !== undefined) {
-      parameter.pattern = stringData.capability.pattern;
+    if (stringData.capability[attrs.STRING_PROFILE.PATTERN] !== undefined) {
+      parameter[attrs.STRING_PROFILE.PATTERN] = stringData.capability[attrs.STRING_PROFILE.PATTERN];
     }
 
-    if (stringData.capability.enumeration !== undefined) {
-      parameter.enumeration = stringData.capability.enumeration;
+    if (stringData.capability[attrs.STRING_PROFILE.ENUMERATION] !== undefined) {
+      parameter[attrs.STRING_PROFILE.ENUMERATION] = stringData.capability[attrs.STRING_PROFILE.ENUMERATION];
     }
 
     node.parameter.push(parameter);
@@ -94,7 +95,7 @@ function buildFunctionNode(functionProfile, byUuid, ancestors = new Set()) {
     node["sub-function"].push(buildFunctionNode(subFunctionProfile, byUuid, ancestors));
   }
 
-  ancestors.delete(functionProfile.uuid);
+  ancestors.delete(functionProfile[attrs.GLOBAL_CLASS.UUID]);
   return node;
 }
 
@@ -102,8 +103,8 @@ function loadFunctionParameters(configFile, functionName) {
   const profiles = applyProfileCorrections(getProfileList(configFile));
   const byUuid = new Map();
   for (const profile of profiles) {
-    if (!profile?.uuid || byUuid.has(profile.uuid)) schemaError("Missing or duplicate profile UUID " + profile?.uuid);
-    byUuid.set(profile.uuid, profile);
+    if (!profile?.[attrs.GLOBAL_CLASS.UUID] || byUuid.has(profile[attrs.GLOBAL_CLASS.UUID])) schemaError("Missing or duplicate profile UUID " + profile?.[attrs.GLOBAL_CLASS.UUID]);
+    byUuid.set(profile[attrs.GLOBAL_CLASS.UUID], profile);
   }
   const functions = profiles.filter(profile => profile["function-profile-1-0:function-profile-pac"]);
   const functionProfile = functions.find(profile =>
